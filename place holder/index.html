@@ -280,7 +280,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-12-03 00:30:26" itemprop="dateModified" datetime="2026-12-03T00:30:26+08:00">2026-12-03</time>
+      <time title="Modified: 2026-12-03 23:25:39" itemprop="dateModified" datetime="2026-12-03T23:25:39+08:00">2026-12-03</time>
     </span>
 
   
@@ -289,7 +289,7 @@
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">Word count in article: </span>
-      <span>31k</span>
+      <span>32k</span>
     </span>
 </div>
 
@@ -1515,6 +1515,55 @@ $$</div>
 \int u\,\mathrm{d}v=uv-\int v\,\mathrm{d}u.
 $$</div>
 <p>这里 <span class="math-source">$u,v$</span> 都是原变量的函数，<span class="math-source">$\mathrm{d}u=u'(x)\,\mathrm{d}x$</span>、<span class="math-source">$\mathrm{d}v=v'(x)\,\mathrm{d}x$</span>。实际计算要选好两部分，求 <span class="math-source">$u$</span> 的导数，同时求出 <span class="math-source">$\mathrm{d}v$</span> 的原函数 <span class="math-source">$v$</span>。</p>
+<p><strong>先选谁作 <span class="math-source">$u$</span>：常用的尝试顺序</strong></p>
+<p>先拆成 <span class="math-source">$u$</span> 和 <span class="math-source">$\mathrm{d}v$</span>，再对 <span class="math-source">$\mathrm{d}v$</span> 积分得到 <span class="math-source">$v$</span>。不要把剩余的因子直接当成 <span class="math-source">$v$</span>：例如 <span class="math-source">$\int x\sin x\,\mathrm{d}x$</span> 中，若取 <span class="math-source">$u=x$</span>，则 <span class="math-source">$\mathrm{d}v=\sin x\,\mathrm{d}x$</span>，对应的是 <span class="math-source">$v=-\cos x$</span>。</p>
+<p>当乘积中的各部分都比较常见时，可以按下面的顺序，优先尝试把靠前的一类选作 <span class="math-source">$u$</span>：</p>
+<div class="math-source">$$
+\text{对数函数}\;\longrightarrow\;
+\text{反三角函数}\;\longrightarrow\;
+\text{幂函数}\;\longrightarrow\;
+\text{三角函数}\;\longrightarrow\;
+\text{指数函数}.
+$$</div>
+<p>可以记作“对、反、幂、三、指”。其中幂函数在这里尤其常指多项式因子，如 <span class="math-source">$x$</span>、<span class="math-source">$x^2$</span>、<span class="math-source">$x^3$</span>；不能据此认定任意分数次幂或负次幂求导后都会更容易处理。双曲正弦、双曲余弦容易连续积分，与多项式相乘时通常也让多项式作 <span class="math-source">$u$</span>。</p>
+<table>
+<thead>
+<tr>
+<th>被积式</th>
+<th>优先尝试的 <span class="math-source">$u$</span></th>
+<th>剩下的 <span class="math-source">$\mathrm{d}v$</span></th>
+<th>新积分为什么可能更容易</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$\displaystyle\int x^2\ln x\,\mathrm{d}x$</span></td>
+<td><span class="math-source">$\ln x$</span></td>
+<td><span class="math-source">$x^2\,\mathrm{d}x$</span></td>
+<td>对数求导变成 <span class="math-source">$\dfrac1x$</span>，能与 <span class="math-source">$v=\dfrac{x^3}{3}$</span> 约简</td>
+</tr>
+<tr>
+<td><span class="math-source">$\displaystyle\int x^2\arctan x\,\mathrm{d}x$</span></td>
+<td><span class="math-source">$\arctan x$</span></td>
+<td><span class="math-source">$x^2\,\mathrm{d}x$</span></td>
+<td>反正切求导变成 <span class="math-source">$\dfrac1{1+x^2}$</span>，剩余积分是有理分式</td>
+</tr>
+<tr>
+<td><span class="math-source">$\displaystyle\int x^2\sin x\,\mathrm{d}x$</span></td>
+<td><span class="math-source">$x^2$</span></td>
+<td><span class="math-source">$\sin x\,\mathrm{d}x$</span></td>
+<td>多项式求导降次，正弦容易连续积分</td>
+</tr>
+<tr>
+<td><span class="math-source">$\displaystyle\int x\mathrm{e}^x\,\mathrm{d}x$</span></td>
+<td><span class="math-source">$x$</span></td>
+<td><span class="math-source">$\mathrm{e}^x\,\mathrm{d}x$</span></td>
+<td>多项式求导降次，指数函数积分后仍容易处理</td>
+</tr>
+</tbody>
+</table>
+<p>**这个顺序只是尝试的起点，判断标准始终是：<span class="math-source">$\mathrm{d}v$</span> 容易积分，而且新的 <span class="math-source">$\int v\,\mathrm{d}u$</span> 更容易处理。**选好后把新积分写出来检查，不能只凭口诀决定。</p>
+<p>例如 <span class="math-source">$\int\mathrm{e}^x\sin x\,\mathrm{d}x$</span> 中，无论让指数还是正弦作 <span class="math-source">$u$</span>，都可以连续分部两次，让原积分重新出现，再移项求解；不必为了遵守顺序而否定另一种选法。又如 <span class="math-source">$\int\dfrac{\ln x}{x}\,\mathrm{d}x$</span>，先识别 <span class="math-source">$\mathrm{d}(\ln x)=\dfrac{\mathrm{d}x}{x}$</span>，直接换元比套用分部顺序更简便。</p>
 <p><strong>例　计算 <span class="math-source">$\displaystyle\int x\mathrm{e}^x\,\mathrm{d}x$</span>。</strong></p>
 <p>选 <span class="math-source">$u=x$</span>，因为它求导后会变成 <span class="math-source">$1$</span>。选 <span class="math-source">$\mathrm{d}v=\mathrm{e}^x\,\mathrm{d}x$</span>，因为容易求出 <span class="math-source">$v=\mathrm{e}^x$</span>。于是</p>
 <div class="math-source">$$
@@ -1783,7 +1832,7 @@ $$</div>
 =2\int_0^1x^3\,\mathrm{d}x=\dfrac12.
 $$</div>
 <p>这里检查的是整个被积函数的奇偶性。</p>
-<h3 id="区间反射两种写法相加消掉-swig857-"><a class="markdownIt-Anchor" href="#区间反射两种写法相加消掉-swig857-"></a> 区间反射，两种写法相加消掉 <span class="math-source">$x$</span></h3>
+<h3 id="区间反射两种写法相加消掉-swig896-"><a class="markdownIt-Anchor" href="#区间反射两种写法相加消掉-swig896-"></a> 区间反射，两种写法相加消掉 <span class="math-source">$x$</span></h3>
 <p>反射代换是 <span class="math-source">$x=a+b-t$</span>，它将端点 <span class="math-source">$a,b$</span> 交换。如果另一个因子满足 <span class="math-source">$g(a+b-x)=g(x)$</span>，则</p>
 <div class="math-source">$$
 I=\int_a^b xg(x)\,\mathrm{d}x
