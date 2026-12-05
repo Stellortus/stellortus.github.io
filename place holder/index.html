@@ -280,7 +280,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-12-04 23:36:21" itemprop="dateModified" datetime="2026-12-04T23:36:21+08:00">2026-12-04</time>
+      <time title="Modified: 2026-12-05 21:06:50" itemprop="dateModified" datetime="2026-12-05T21:06:50+08:00">2026-12-05</time>
     </span>
 
   
@@ -289,7 +289,7 @@
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">Word count in article: </span>
-      <span>63k</span>
+      <span>65k</span>
     </span>
 </div>
 
@@ -430,12 +430,13 @@
 =x^3+x^2+C.
 $$</div>
 
-<p>算定积分时，若 <span class="math-source">$F'(x)=f(x)$</span>，则</p>
+<p>算定积分时，先在 <span class="math-source">$f$</span> 于闭区间 <span class="math-source">$[a,b]$</span> 上连续的条件下使用下面的公式：若 <span class="math-source">$F$</span> 在该区间上是 <span class="math-source">$f$</span> 的原函数，即 <span class="math-source">$F'(x)=f(x)$</span>，则</p>
 <div class="math-source">$$
 \int_a^b f(x)\,\mathrm{d}x=F(b)-F(a).
 $$</div>
 
 <p>也可写为 <span class="math-source">$[F(x)]_a^b$</span>。例如 <span class="math-source">$\displaystyle \int_0^1x^2\,\mathrm{d}x=\left[\dfrac{x^3}{3}\right]_0^1=\dfrac{1}{3}$</span>，代入上限后减去代入下限的值。</p>
+<p>连续性是这里采用的充分条件。若积分区间内出现函数无定义或无界的点，先判断是否需要按反常积分处理，不能跨过这些点直接用端点差计算。</p>
 <h3 id="积分常用的三角恒等变形"><a href="#积分常用的三角恒等变形" class="headerlink" title="积分常用的三角恒等变形"></a>积分常用的三角恒等变形</h3><p>遇到三角函数积分，先看能否把不同函数统一成一种、把高次幂降下来，或把乘积改成容易逐项积分的和式。下面集中列出常用变形，公式均在两边表达式有定义的区间内使用。</p>
 <p><strong>倒数关系与平方恒等式：把余项凑成微分</strong></p>
 <div class="math-source">$$
@@ -536,7 +537,7 @@ $$</div>
 \cos x-\sin x=\sqrt2\cos\left(x+\dfrac\pi4\right).
 $$</div>
 
-<p>例如 <span class="math-source">$\displaystyle\int\dfrac{\mathrm{d}x}{\sin x+\cos x}$</span>，令 <span class="math-source">$u=x+\dfrac\pi4$</span> 后就是 <span class="math-source">$\dfrac1{\sqrt2}\displaystyle\int\csc u\,\mathrm{d}u$</span>，可接用下一小节的余割积分公式。这里分母不是一项时，也可以先合成为一项再积分。</p>
+<p>例如 <span class="math-source">$\displaystyle\int\dfrac{\mathrm{d}x}{\sin x+\cos x}$</span>，令 <span class="math-source">$u=x+\dfrac\pi4$</span> 后就是 <span class="math-source">$\dfrac1{\sqrt2}\displaystyle\int\csc u\,\mathrm{d}u$</span>，可接用本章“常用二级积分公式”中的余割积分公式。这里分母不是一项时，也可以先合成为一项再积分。</p>
 <p><strong>半角与万能代换：把三角分式改成有理分式</strong></p>
 <div class="math-source">$$
 1-\cos x=2\sin^2\dfrac x2,\qquad
@@ -842,7 +843,7 @@ $$</div>
 
 <p>移项后除以 <span class="math-source">$2$</span>，再用上一组公式。另两式也可以按这个方法推导；平方差的正负位置不同，导数和最后一项的符号须分别检查。</p>
 <p><strong>二分之三次幂分母及相邻结构</strong></p>
-<p>以下分母的指数均为 <span class="math-source">$\dfrac32$</span>，即二分之三次幂。</p>
+<p>下面前三式的二次式分母指数为 <span class="math-source">$\dfrac32$</span>，即二分之三次幂。其后补充三个相邻结构，其中也包含一次根式分母；使用时要分别核对分子的幂次与分母的指数。</p>
 <div class="math-source">$$
 \int\dfrac{\mathrm{d}x}{(a^2-x^2)^{\frac32}}
 =\dfrac{x}{a^2\sqrt{a^2-x^2}}+C,
@@ -1208,7 +1209,7 @@ $$</div>
 =\dfrac12\int\dfrac{\mathrm{d}u}{(u+1)(u+9)}.
 $$</div>
 
-<p>现在复杂的四次式已降为关于 <span class="math-source">$u$</span> 的二次式，下一小节继续说明怎样拆分。</p>
+<p>现在复杂的四次式已降为关于 <span class="math-source">$u$</span> 的二次式，本章“分母可分解时，怎样拆部分分式”一节继续说明怎样拆分。</p>
 <p><strong>例　计算 <span class="math-source">$\displaystyle\int\dfrac{x^{11}}{x^8+4x^4+5}\,\mathrm{d}x$</span>。</strong></p>
 <p>分母由 <span class="math-source">$x^4$</span> 组成，考虑 <span class="math-source">$u=x^4$</span>。它的微分为 <span class="math-source">$4x^3\,\mathrm{d}x$</span>，因此先把分子分成</p>
 <div class="math-source">$$
@@ -1884,8 +1885,35 @@ $$</div>
 <td>多项式求导降次，指数函数积分后仍容易处理</td>
 </tr>
 </tbody></table>
-<p><strong>这个顺序只是尝试的起点，判断标准始终是：<span class="math-source">$\mathrm{d}v$</span> 容易积分，而且新的 <span class="math-source">$\int v\,\mathrm{d}u$</span> 更容易处理。</strong>选好后把新积分写出来检查，不能只凭口诀决定。</p>
+<p><strong>这个顺序只是尝试的起点。先检查 <span class="math-source">$\mathrm{d}v$</span> 是否容易积分，再检查余项能否简化，或连续分部后能否形成可解的方程。</strong>选好后把新积分写出来检查，不能只凭口诀决定。</p>
 <p>例如 <span class="math-source">$\int\mathrm{e}^x\sin x\,\mathrm{d}x$</span> 中，无论让指数还是正弦作 <span class="math-source">$u$</span>，都可以连续分部两次，让原积分重新出现，再移项求解；不必为了遵守顺序而否定另一种选法。又如 <span class="math-source">$\int\dfrac{\ln x}{x}\,\mathrm{d}x$</span>，先识别 <span class="math-source">$\mathrm{d}(\ln x)=\dfrac{\mathrm{d}x}{x}$</span>，直接换元比套用分部顺序更简便。</p>
+<p><strong>因子可以分组：先尝试，再比较余项</strong></p>
+<p>选 <span class="math-source">$u$</span> 时可以把几个因子合成一个整体。以 <span class="math-source">$I=\int\dfrac{x\mathrm{e}^x}{(1+x)^2}\,\mathrm{d}x$</span> 为例，先顺着口诀尝试让指数函数负责积分：</p>
+<div class="math-source">$$
+u=\dfrac{x}{(1+x)^2},\qquad
+\mathrm{d}v=\mathrm{e}^x\,\mathrm{d}x,
+\qquad u'=\dfrac{1-x}{(1+x)^3},\qquad v=\mathrm{e}^x.
+$$</div>
+
+<p>分部后得到</p>
+<div class="math-source">$$
+I=\dfrac{x\mathrm{e}^x}{(1+x)^2}
+-\int\dfrac{(1-x)\mathrm{e}^x}{(1+x)^3}\,\mathrm{d}x.
+$$</div>
+
+<p>这一步合法，但余项的分母升为三次，计算没有简化。于是调整分组：把容易积分的 <span class="math-source">$(1+x)^{-2}\mathrm{d}x$</span> 作为 <span class="math-source">$\mathrm{d}v$</span>，剩下的整个 <span class="math-source">$x\mathrm{e}^x$</span> 作为 <span class="math-source">$u$</span>，得到</p>
+<div class="math-source">$$
+u=x\mathrm{e}^x,\qquad \mathrm{d}v=(1+x)^{-2}\mathrm{d}x,
+\qquad u'=(1+x)\mathrm{e}^x,\qquad v=-\dfrac1{1+x}.
+$$</div>
+
+<p>此时 <span class="math-source">$vu'=-\mathrm{e}^x$</span>，分母恰好约去，所以</p>
+<div class="math-source">$$
+I=-\dfrac{x\mathrm{e}^x}{1+x}+\int\mathrm{e}^x\,\mathrm{d}x
+=\dfrac{\mathrm{e}^x}{1+x}+C.
+$$</div>
+
+<p>本例不是要求先猜出正确分组，而是说明如何用余项检查一次尝试，再调整选择。选作 <span class="math-source">$u$</span> 的是整个乘积，不是仅凭指数函数的类别决定其位置。</p>
 <p><strong>例　计算 <span class="math-source">$\displaystyle\int x\mathrm{e}^x\,\mathrm{d}x$</span>。</strong></p>
 <p>选 <span class="math-source">$u=x$</span>，因为它求导后会变成 <span class="math-source">$1$</span>。选 <span class="math-source">$\mathrm{d}v=\mathrm{e}^x\,\mathrm{d}x$</span>，因为容易求出 <span class="math-source">$v=\mathrm{e}^x$</span>。于是</p>
 <div class="math-source">$$
@@ -1898,7 +1926,7 @@ $$</div>
 
 <p>选择的依据是，右边剩下的积分更容易了。若把 <span class="math-source">$u$</span> 选成 <span class="math-source">$\mathrm{e}^x$</span>、<span class="math-source">$\mathrm{d}v$</span> 选成 <span class="math-source">$x\,\mathrm{d}x$</span>，会得到 <span class="math-source">$\displaystyle \int x^2\mathrm{e}^x\,\mathrm{d}x$</span>，多项式次数增加，下一步的计算反而更长。</p>
 <h3 id="多项式乘指数或三角函数，让多项式逐次降幂"><a href="#多项式乘指数或三角函数，让多项式逐次降幂" class="headerlink" title="多项式乘指数或三角函数，让多项式逐次降幂"></a>多项式乘指数或三角函数，让多项式逐次降幂</h3><p><strong>例　计算 <span class="math-source">$\displaystyle\int x^2\mathrm{e}^x\,\mathrm{d}x$</span>。</strong></p>
-<p>第一次选 <span class="math-source">$u=x^2$</span>、<span class="math-source">$v=\mathrm{e}^x$</span>，得到</p>
+<p>第一次选 <span class="math-source">$u=x^2$</span>、<span class="math-source">$\mathrm{d}v=\mathrm{e}^x\,\mathrm{d}x$</span>，求得 <span class="math-source">$u'=2x$</span>、<span class="math-source">$v=\mathrm{e}^x$</span>，得到</p>
 <div class="math-source">$$
 \int x^2\mathrm{e}^x\,\mathrm{d}x
 =x^2\mathrm{e}^x-2\int x\mathrm{e}^x\,\mathrm{d}x.
@@ -1939,7 +1967,7 @@ $$</div>
 $$</div>
 
 <p><strong>例　计算 <span class="math-source">$\displaystyle\int x^2\arctan x\,\mathrm{d}x$</span>。</strong></p>
-<p>取 <span class="math-source">$u=\arctan x$</span>、<span class="math-source">$v=\dfrac{x^3}{3}$</span>。由 <span class="math-source">$\mathrm{d}u=\dfrac{\mathrm{d}x}{1+x^2}$</span>，</p>
+<p>取 <span class="math-source">$u=\arctan x$</span>、<span class="math-source">$\mathrm{d}v=x^2\,\mathrm{d}x$</span>，求得 <span class="math-source">$v=\dfrac{x^3}{3}$</span>、<span class="math-source">$\mathrm{d}u=\dfrac{\mathrm{d}x}{1+x^2}$</span>，</p>
 <div class="math-source">$$
 \int x^2\arctan x\,\mathrm{d}x
 =\dfrac{x^3}{3}\arctan x-\dfrac13\int\dfrac{x^3}{1+x^2}\,\mathrm{d}x.
@@ -1987,7 +2015,7 @@ $$</div>
 <p>出现原积分后，观察它的系数能否移项解出。本例从 <span class="math-source">$I$</span> 得到 <span class="math-source">$-I$</span>，因而能解出 <span class="math-source">$2I$</span>。</p>
 <h3 id="换元后再分部，按顺序完成两次简化"><a href="#换元后再分部，按顺序完成两次简化" class="headerlink" title="换元后再分部，按顺序完成两次简化"></a>换元后再分部，按顺序完成两次简化</h3><p><strong>例　计算 <span class="math-source">$\displaystyle\int\sqrt x\sin\sqrt x\,\mathrm{d}x$</span>。</strong></p>
 <p>先取 <span class="math-source">$t=\sqrt x$</span>，则 <span class="math-source">$x=t^2$</span>、<span class="math-source">$\mathrm{d}x=2t\,\mathrm{d}t$</span>，原积分为 <span class="math-source">$\displaystyle 2\int t^2\sin t\,\mathrm{d}t$</span>。</p>
-<p>第一次分部取 <span class="math-source">$u=t^2$</span>、<span class="math-source">$v=-\cos t$</span>，第二次对余下的 <span class="math-source">$\displaystyle \int t\cos t\,\mathrm{d}t$</span> 取 <span class="math-source">$u=t$</span>、<span class="math-source">$v=\sin t$</span>，</p>
+<p>第一次分部取 <span class="math-source">$u=t^2$</span>、<span class="math-source">$\mathrm{d}v=\sin t\,\mathrm{d}t$</span>，求得 <span class="math-source">$v=-\cos t$</span>；第二次对余下的 <span class="math-source">$\displaystyle \int t\cos t\,\mathrm{d}t$</span> 取 <span class="math-source">$u=t$</span>、<span class="math-source">$\mathrm{d}v=\cos t\,\mathrm{d}t$</span>，求得 <span class="math-source">$v=\sin t$</span>，</p>
 <div class="math-source">$$
 \begin{aligned}
 2\int t^2\sin t\,\mathrm{d}t
@@ -2020,14 +2048,22 @@ $$</div>
 $$</div>
 
 <p><strong>例　计算 <span class="math-source">$\displaystyle\int\dfrac{\ln x}{(1+x^2)^{\frac{3}{2}}}\,\mathrm{d}x$</span>，<span class="math-source">$x&gt;0$</span>。</strong></p>
-<p>注意到</p>
+<p>这里先按分部积分的经验，让对数作求导的一边，另一部分是 <span class="math-source">$\mathrm{d}v=(1+x^2)^{-3/2}\mathrm{d}x$</span>。怎样求出 <span class="math-source">$v$</span>？前面“二次根式，为什么想到三角代换”一节已有这一积分的推导；本例取 <span class="math-source">$x=\tan t$</span>，因 <span class="math-source">$x&gt;0$</span>，可选 <span class="math-source">$0&lt;t&lt;\pi/2$</span>，于是</p>
+<div class="math-source">$$
+\int\dfrac{\mathrm{d}x}{(1+x^2)^{3/2}}
+=\int\dfrac{\sec^2t}{\sec^3t}\,\mathrm{d}t
+=\sin t+C
+=\dfrac{x}{\sqrt{1+x^2}}+C.
+$$</div>
+
+<p>得到候选原函数后，再求导核对：</p>
 <div class="math-source">$$
 \left(\dfrac{x}{\sqrt{1+x^2}}\right)'
 =\dfrac1{\sqrt{1+x^2}}-\dfrac{x^2}{(1+x^2)^{\frac{3}{2}}}
 =\dfrac1{(1+x^2)^{\frac{3}{2}}}.
 $$</div>
 
-<p>所以取 <span class="math-source">$u=\ln x$</span>、<span class="math-source">$v=\dfrac{x}{\sqrt{1+x^2}}$</span>，分部时 <span class="math-source">$v$</span> 中的 <span class="math-source">$x$</span> 与 <span class="math-source">$\mathrm{d}u=\dfrac{\mathrm{d}x}{x}$</span> 约简，</p>
+<p>因此取 <span class="math-source">$u=\ln x$</span>、<span class="math-source">$\mathrm{d}v=(1+x^2)^{-3/2}\mathrm{d}x$</span>，求得 <span class="math-source">$v=\dfrac{x}{\sqrt{1+x^2}}$</span>。分部时 <span class="math-source">$v$</span> 中的 <span class="math-source">$x$</span> 与 <span class="math-source">$\mathrm{d}u=\dfrac{\mathrm{d}x}{x}$</span> 约简，</p>
 <div class="math-source">$$
 \int\dfrac{\ln x}{(1+x^2)^{\frac{3}{2}}}\,\mathrm{d}x
 =\dfrac{x\ln x}{\sqrt{1+x^2}}-\int\dfrac{\mathrm{d}x}{\sqrt{1+x^2}}
@@ -2038,11 +2074,11 @@ $$</div>
 <p>先用凑微分求另一部分的原函数，</p>
 <div class="math-source">$$
 \int\dfrac{\mathrm{e}^x}{(1+\mathrm{e}^x)^2}\,\mathrm{d}x
-=\int w^{-2}\,\mathrm{d}w=-\dfrac1{1+\mathrm{e}^x},
+=\int w^{-2}\,\mathrm{d}w=-\dfrac1{1+\mathrm{e}^x}+C,
 \qquad w=1+\mathrm{e}^x.
 $$</div>
 
-<p>再取 <span class="math-source">$u=x$</span>、<span class="math-source">$v=-\dfrac{1}{1+\mathrm{e}^x}$</span> 分部，得到</p>
+<p>再取 <span class="math-source">$u=x$</span>、<span class="math-source">$\mathrm{d}v=\dfrac{\mathrm{e}^x}{(1+\mathrm{e}^x)^2}\mathrm{d}x$</span>，选取上面求得的一个原函数 <span class="math-source">$v=-\dfrac{1}{1+\mathrm{e}^x}$</span>，分部得到</p>
 <div class="math-source">$$
 -\dfrac{x}{1+\mathrm{e}^x}+\int\dfrac{\mathrm{d}x}{1+\mathrm{e}^x}.
 $$</div>
@@ -2053,13 +2089,13 @@ $$</div>
 $$</div>
 
 <h3 id="反三角函数的平方，分两层处理"><a href="#反三角函数的平方，分两层处理" class="headerlink" title="反三角函数的平方，分两层处理"></a>反三角函数的平方，分两层处理</h3><p><strong>例　计算 <span class="math-source">$\displaystyle\int(\arccos x)^2\,\mathrm{d}x$</span>，<span class="math-source">$-1&lt;x&lt;1$</span>。</strong></p>
-<p>先取 <span class="math-source">$u=(\arccos x)^2$</span>、<span class="math-source">$v=x$</span>，</p>
+<p>先取 <span class="math-source">$u=(\arccos x)^2$</span>、<span class="math-source">$\mathrm{d}v=\mathrm{d}x$</span>，求得 <span class="math-source">$v=x$</span>，</p>
 <div class="math-source">$$
 \int(\arccos x)^2\,\mathrm{d}x
 =x(\arccos x)^2+2\int\dfrac{x\arccos x}{\sqrt{1-x^2}}\,\mathrm{d}x.
 $$</div>
 
-<p>对余下积分取 <span class="math-source">$u=\arccos x$</span>、<span class="math-source">$v=-\sqrt{1-x^2}$</span>，就有</p>
+<p>对余下积分取 <span class="math-source">$u=\arccos x$</span>、<span class="math-source">$\mathrm{d}v=\dfrac{x}{\sqrt{1-x^2}}\mathrm{d}x$</span>，由 <span class="math-source">$w=1-x^2$</span> 换元求得 <span class="math-source">$v=-\sqrt{1-x^2}$</span>，就有</p>
 <div class="math-source">$$
 \int\dfrac{x\arccos x}{\sqrt{1-x^2}}\,\mathrm{d}x
 =-\sqrt{1-x^2}\arccos x-\int1\,\mathrm{d}x.
@@ -2117,11 +2153,14 @@ $$</div>
 
 <p>常见变式 <span class="math-source">$\displaystyle \int\dfrac{\sqrt{1-x^2}}{x^2}\,\mathrm{d}x$</span> 用同一代换后，成为 <span class="math-source">$\displaystyle \int\cot^2t\,\mathrm{d}t$</span>。由 <span class="math-source">$\cot^2t=\csc^2t-1$</span>，原函数为 <span class="math-source">$-\cot t-t$</span>。对 <span class="math-source">$\displaystyle \int\dfrac{\sqrt{x^2-1}}{x^2}\,\mathrm{d}x$</span>，在 <span class="math-source">$x&gt;1$</span> 上取 <span class="math-source">$x=\sec t$</span>，则成为 <span class="math-source">$\displaystyle \int(\sec t-\cos t)\,\mathrm{d}t$</span>。两者都要先把根式、分母和微分全部替换，再约简。</p>
 <h3 id="定积分分部，边界项必须算两次"><a href="#定积分分部，边界项必须算两次" class="headerlink" title="定积分分部，边界项必须算两次"></a>定积分分部，边界项必须算两次</h3><div class="math-source">$$
-\int_a^b u\,\mathrm{d}v=[uv]_a^b-\int_a^b v\,\mathrm{d}u.
+\int_a^b u(x)v'(x)\,\mathrm{d}x
+=[u(x)v(x)]_a^b-\int_a^b v(x)u'(x)\,\mathrm{d}x.
 $$</div>
 
+<p>这里上下限 <span class="math-source">$a,b$</span> 都表示原变量 <span class="math-source">$x$</span> 的端点，边界项也代入 <span class="math-source">$x=a$</span> 与 <span class="math-source">$x=b$</span>。全过程仍对 <span class="math-source">$x$</span> 积分，因而保留这两个端点。</p>
+<p>将 <span class="math-source">$u'(x)\mathrm{d}x$</span> 简记为 <span class="math-source">$\mathrm{d}u$</span>，只是微分记号的缩写，不自动表示整个积分已经改用 <span class="math-source">$u$</span> 为新变量。为了避免把原来的 <span class="math-source">$x$</span> 端点误当成 <span class="math-source">$u$</span> 端点，本节定积分计算保留含 <span class="math-source">$\mathrm{d}x$</span> 的完整式。若另行完整换元，须把被积函数、微分和上下限一起改成新变量对应的表达式；分部积分没有例外。</p>
 <p><strong>例　计算 <span class="math-source">$\displaystyle\int_0^1\mathrm{e}^{\sqrt x}\,\mathrm{d}x$</span>。</strong></p>
-<p>先取 <span class="math-source">$t=\sqrt x$</span>，得到 <span class="math-source">$\displaystyle 2\int_0^1t\mathrm{e}^t\,\mathrm{d}t$</span>。再取 <span class="math-source">$u=t$</span>、<span class="math-source">$v=\mathrm{e}^t$</span> 分部，</p>
+<p>先取 <span class="math-source">$t=\sqrt x$</span>，得到 <span class="math-source">$\displaystyle 2\int_0^1t\mathrm{e}^t\,\mathrm{d}t$</span>。再取 <span class="math-source">$u=t$</span>、<span class="math-source">$\mathrm{d}v=\mathrm{e}^t\mathrm{d}t$</span>，求得 <span class="math-source">$v=\mathrm{e}^t$</span> 后分部，</p>
 <div class="math-source">$$
 2\int_0^1t\mathrm{e}^t\,\mathrm{d}t
 =2[t\mathrm{e}^t]_0^1-2\int_0^1\mathrm{e}^t\,\mathrm{d}t
@@ -2129,7 +2168,7 @@ $$</div>
 $$</div>
 
 <p><strong>例　计算 <span class="math-source">$\displaystyle\int_0^{\frac{1}{2}}\dfrac{x\arcsin x}{\sqrt{1-x^2}}\,\mathrm{d}x$</span>。</strong></p>
-<p>取 <span class="math-source">$u=\arcsin x$</span>、<span class="math-source">$v=-\sqrt{1-x^2}$</span>。此时 <span class="math-source">$v\,\mathrm{d}u=-\mathrm{d}x$</span>，所以</p>
+<p>取 <span class="math-source">$u=\arcsin x$</span>、<span class="math-source">$\mathrm{d}v=\dfrac{x}{\sqrt{1-x^2}}\mathrm{d}x$</span>，求得 <span class="math-source">$v=-\sqrt{1-x^2}$</span>、<span class="math-source">$u'=1/\sqrt{1-x^2}$</span>。此时 <span class="math-source">$vu'=-1$</span>，所以</p>
 <div class="math-source">$$
 \int_0^{\frac{1}{2}}\dfrac{x\arcsin x}{\sqrt{1-x^2}}\,\mathrm{d}x
 =[-\sqrt{1-x^2}\arcsin x]_0^{\frac{1}{2}}+\int_0^{\frac{1}{2}}1\,\mathrm{d}x
@@ -2317,6 +2356,7 @@ $$</div>
 <p>当 <span class="math-source">$n\ge2$</span> 时，写成 <span class="math-source">$\sin^{n-1}x\cdot\sin x$</span>，分部取</p>
 <div class="math-source">$$
 u=\sin^{n-1}x,
+\quad \mathrm{d}v=\sin x\,\mathrm{d}x,
 \quad \mathrm{d}u=(n-1)\sin^{n-2}x\cos x\,\mathrm{d}x,
 \quad v=-\cos x.
 $$</div>
@@ -2359,7 +2399,7 @@ $$</div>
 I_n=\int\dfrac{\mathrm{d}x}{(x^2+a^2)^n},\qquad n=1,2,\ldots.
 $$</div>
 
-<p>推导时先省略中间步骤的积分常数，最终结果统一补 <span class="math-source">$C$</span>。将被积式看成 <span class="math-source">$(x^2+a^2)^{-n}\cdot1$</span>，分部取 <span class="math-source">$u=(x^2+a^2)^{-n}$</span>、<span class="math-source">$v=x$</span>，</p>
+<p>推导时先省略中间步骤的积分常数，最终结果统一补 <span class="math-source">$C$</span>。将被积式看成 <span class="math-source">$(x^2+a^2)^{-n}\cdot1$</span>，分部取 <span class="math-source">$u=(x^2+a^2)^{-n}$</span>、<span class="math-source">$\mathrm{d}v=\mathrm{d}x$</span>，求得 <span class="math-source">$v=x$</span>，</p>
 <div class="math-source">$$
 I_n=\dfrac{x}{(x^2+a^2)^n}+2n\int\dfrac{x^2}{(x^2+a^2)^{n+1}}\,\mathrm{d}x.
 $$</div>
@@ -2399,7 +2439,7 @@ T_n=\dfrac{\tan^{n-1}x}{n-1}-T_{n-2}.
 $$</div>
 
 <p>起点 <span class="math-source">$T_0=x$</span>、<span class="math-source">$T_1=-\ln\lvert\cos x\rvert$</span>。例如 <span class="math-source">$T_3=\dfrac{\tan^2x}{2}+\ln\lvert\cos x\rvert+C$</span>。</p>
-<p>记 <span class="math-source">$\displaystyle K_n=\int\csc^nx\,\mathrm{d}x$</span>。留出 <span class="math-source">$\csc^2x$</span>，分部取 <span class="math-source">$u=\csc^{n-2}x$</span>、<span class="math-source">$v=-\cot x$</span>。当 <span class="math-source">$n\ge2$</span> 时，</p>
+<p>记 <span class="math-source">$\displaystyle K_n=\int\csc^nx\,\mathrm{d}x$</span>。留出 <span class="math-source">$\csc^2x$</span>，分部取 <span class="math-source">$u=\csc^{n-2}x$</span>、<span class="math-source">$\mathrm{d}v=\csc^2x\mathrm{d}x$</span>，求得 <span class="math-source">$v=-\cot x$</span>。当 <span class="math-source">$n\ge2$</span> 时，</p>
 <div class="math-source">$$
 K_n=-\csc^{n-2}x\cot x-(n-2)\int\csc^{n-2}x\cot^2x\,\mathrm{d}x.
 $$</div>
@@ -2452,7 +2492,7 @@ $$</div>
 \qquad \dfrac{\sin x}{1+\cos x}=\tan\dfrac x2,
 $$</div>
 
-<p>第一项分部取 <span class="math-source">$u=x$</span>、<span class="math-source">$v=\tan\left(\dfrac{x}{2}\right)$</span>，变成 <span class="math-source">$\displaystyle x\tan\left(\dfrac{x}{2}\right)-\int\tan\left(\dfrac{x}{2}\right)\,\mathrm{d}x$</span>。它的余项与第二项抵消，结果为 <span class="math-source">$x\tan\left(\dfrac{x}{2}\right)+C$</span>。</p>
+<p>第一项分部取 <span class="math-source">$u=x$</span>、<span class="math-source">$\mathrm{d}v=\dfrac{\mathrm{d}x}{1+\cos x}$</span>，由半角公式积分求得 <span class="math-source">$v=\tan\left(\dfrac{x}{2}\right)$</span>。分部后变成 <span class="math-source">$\displaystyle x\tan\left(\dfrac{x}{2}\right)-\int\tan\left(\dfrac{x}{2}\right)\,\mathrm{d}x$</span>。它的余项与第二项抵消，结果为 <span class="math-source">$x\tan\left(\dfrac{x}{2}\right)+C$</span>。</p>
 <p>这个例子可以从拆分和分部逐步算出，也可用乘积求导验证结果。</p>
 <h2 id="面积、体积与物理量，怎样先列积分"><a href="#面积、体积与物理量，怎样先列积分" class="headerlink" title="面积、体积与物理量，怎样先列积分"></a>面积、体积与物理量，怎样先列积分</h2><h3 id="先说清一小块怎样用乘法计算"><a href="#先说清一小块怎样用乘法计算" class="headerlink" title="先说清一小块怎样用乘法计算"></a>先说清一小块怎样用乘法计算</h3><p>若题目给的是图形或物理条件，先确定用什么变量把对象切成小块，再用这一小块上近似不变的量相乘，写出微元。把微元积分，就能还原整个量。</p>
 <p>例如一根长度为 <span class="math-source">$L$</span> 的细棒，线密度为 <span class="math-source">$\lambda(x)=kx$</span>，<span class="math-source">$k&gt;0$</span>，坐标从棒的一端量起。在线段 <span class="math-source">$[x,x+\mathrm{d}x]$</span> 上，质量微元为“线密度乘长度”，</p>
@@ -2832,7 +2872,7 @@ m(b-a)\le\int_a^b f(x)\,\mathrm{d}x\le M(b-a),\qquad a&lt;b.
 $$</div>
 
 <p>这可以帮助发现分段符号、端点代入和数量级上的错误。</p>
-<h3 id="分部以后，看看是否真正减少了计算"><a href="#分部以后，看看是否真正减少了计算" class="headerlink" title="分部以后，看看是否真正减少了计算"></a>分部以后，看看是否真正减少了计算</h3><p>例如对 <span class="math-source">$\displaystyle I=\int_2^3\dfrac{\mathrm{d}x}{x\ln x}$</span>，若取 <span class="math-source">$u=\dfrac{1}{\ln x}$</span>、<span class="math-source">$v=\ln x$</span>，则 <span class="math-source">$uv\equiv1$</span>，边界项为 <span class="math-source">$[1]_2^3=0$</span>。分部会得到 <span class="math-source">$I=I$</span>，无法由此求出数值。</p>
+<h3 id="分部以后，看看是否真正减少了计算"><a href="#分部以后，看看是否真正减少了计算" class="headerlink" title="分部以后，看看是否真正减少了计算"></a>分部以后，看看是否真正减少了计算</h3><p>例如对 <span class="math-source">$\displaystyle I=\int_2^3\dfrac{\mathrm{d}x}{x\ln x}$</span>，若取 <span class="math-source">$u=\dfrac{1}{\ln x}$</span>、<span class="math-source">$\mathrm{d}v=\dfrac{\mathrm{d}x}{x}$</span>，求得 <span class="math-source">$v=\ln x$</span>，则 <span class="math-source">$uv\equiv1$</span>，边界项为 <span class="math-source">$[1]_2^3=0$</span>。分部会得到 <span class="math-source">$I=I$</span>，无法由此求出数值。</p>
 <p>此时重新看导数配对，取 <span class="math-source">$t=\ln x$</span> 更合适，</p>
 <div class="math-source">$$
 I=\int_{\ln2}^{\ln3}\dfrac{\mathrm{d}t}{t}
