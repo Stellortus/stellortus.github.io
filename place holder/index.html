@@ -182,7 +182,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/blog/archives/">
-          <span class="site-state-item-count">71</span>
+          <span class="site-state-item-count">72</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
@@ -208,6 +208,9 @@
     </div>
     <ul class="links-of-recent-posts-list">
         <li class="links-of-recent-posts-item">
+          <a href="/blog/e575694c84dd/" title="blog&#x2F;e575694c84dd&#x2F;">算法-高精度</a>
+        </li>
+        <li class="links-of-recent-posts-item">
           <a href="/blog/bee21dafb91c/" title="blog&#x2F;bee21dafb91c&#x2F;">常用积分方法总结</a>
         </li>
         <li class="links-of-recent-posts-item">
@@ -218,9 +221,6 @@
         </li>
         <li class="links-of-recent-posts-item">
           <a href="/blog/20c461073bd1/" title="blog&#x2F;20c461073bd1&#x2F;">关于充分与必要的一些思考</a>
-        </li>
-        <li class="links-of-recent-posts-item">
-          <a href="/blog/7a9b3c8adaad/" title="blog&#x2F;7a9b3c8adaad&#x2F;">算法-生成质数</a>
         </li>
     </ul>
   </div>
@@ -236,6 +236,118 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://www.stellortus.top/blog/e575694c84dd/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/./images/avatar.jpg">
+      <meta itemprop="name" content="Stellortus">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Stellortus">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | Stellortus">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/blog/e575694c84dd/" class="post-title-link" itemprop="url">算法-高精度</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+      
+
+      <time title="Created: 2026-12-11 22:18:09 / Modified: 23:55:27" itemprop="dateCreated datePublished" datetime="2026-12-11T22:18:09+08:00">2026-12-11</time>
+    </span>
+
+  
+    <span class="post-meta-item" title="Word count in article">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">Word count in article: </span>
+      <span>588</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h2 id="前言"><a class="markdownIt-Anchor" href="#前言"></a> 前言</h2>
+<p>总所周知，<code>int</code>的上限是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2147483647</mn></mrow><annotation encoding="application/x-tex">2147483647</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">2</span><span class="mord">1</span><span class="mord">4</span><span class="mord">7</span><span class="mord">4</span><span class="mord">8</span><span class="mord">3</span><span class="mord">6</span><span class="mord">4</span><span class="mord">7</span></span></span></span>，<code>long long</code>的上限约为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.2234</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">9.2234 \times 10^{18}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">9</span><span class="mord">.</span><span class="mord">2</span><span class="mord">2</span><span class="mord">3</span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.8141079999999999em;vertical-align:0em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141079999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mord mtight">8</span></span></span></span></span></span></span></span></span></span></span></span>，如果需要更高范围的整数…？</p>
+<h2 id="int128"><a class="markdownIt-Anchor" href="#int128"></a> int128</h2>
+<p><a href="/blog/80d8470fb88b">前面的文章</a>提及过<code>int128</code>，虽然这是一种好的选择，但是它也是有范围的（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.7014</mn><mi>e</mi><mo>+</mo><mn>38</mn></mrow><annotation encoding="application/x-tex">1.7014e+38</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">1</span><span class="mord">.</span><span class="mord">7</span><span class="mord">0</span><span class="mord">1</span><span class="mord">4</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">3</span><span class="mord">8</span></span></span></span>），超出这个范围，只能选择别的方式了。</p>
+<h2 id="字符串高精"><a class="markdownIt-Anchor" href="#字符串高精"></a> 字符串高精</h2>
+<p>既然整数天然存在上限，那么不妨使用<strong>字符串</strong>来存储一个特别特别大的整数，因为我们可以认为字符串是没有长度上限的。</p>
+<p>为了方便，字符串我们一律选用 C++ 中的<code>std::string</code>而不是<code>char[]</code>。有关它的详细教程，请见<a href="/blog/2cfe2e25e5bd">算法-字符串string</a>。</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">string number = <span class="string">&quot;12345678901234567890&quot;</span>;</span><br></pre></td></tr></table></figure>
+<h3 id="输入输出"><a class="markdownIt-Anchor" href="#输入输出"></a> 输入/输出</h3>
+<p>对于字符串存储的整数，我们<strong>一定不能使用</strong>整数先存储好数字，否则在存储的时候就已经溢出了。</p>
+<p>由此，我们只需要直接考虑对字符串本身进行输入/输出即可。</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string number = <span class="string">&quot;0&quot;</span>;</span><br><span class="line">cin &gt;&gt; number;</span><br><span class="line">cout &lt;&lt; number;</span><br></pre></td></tr></table></figure>
+<h2 id="计算"><a class="markdownIt-Anchor" href="#计算"></a> 计算</h2>
+<p>对于整数，最重要的是可以进行计算。</p>
+<h3 id="加法"><a class="markdownIt-Anchor" href="#加法"></a> 加法</h3>
+<p>我们在手动计算加法的时候，是采用列竖式进位的方式实现的，这个过程可以对字符串进行复用，也就是我们<strong>模拟竖式计算</strong>。</p>
+<p>先来拆解一下每一步：</p>
+<ul>
+<li>数字的末位对齐</li>
+<li>从最后一位向前，逐位进行计算</li>
+<li>计算过程中进位需要单独标出</li>
+</ul>
+<p>那我们就按照这些步骤，来进行程序模拟。</p>
+<h3 id="末位对齐"><a class="markdownIt-Anchor" href="#末位对齐"></a> 末位对齐</h3>
+<p>由于我们是<strong>从后往前</strong>进行计算的，所以我们不妨将字符串<strong>反转</strong>？</p>
+<p>反转我们使用<code>ranges::reverse</code>来进行，如果不知道这是什么意思的话，建议参考!!这是占位符!!</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">string num1 = <span class="string">&quot;12345&quot;</span>;</span><br><span class="line">string num2 = <span class="string">&quot;123456789&quot;</span>;</span><br><span class="line">ranges::<span class="built_in">reverse</span>(num1); <span class="comment">// 54321</span></span><br><span class="line">ranges::<span class="built_in">reverse</span>(num2); <span class="comment">// 987654321</span></span><br></pre></td></tr></table></figure>
+<p>这样我们就可以使用<strong>相同的下标</strong>，从首位开始循环，然后在较短的那个数字上补足<code>0</code>，来保证两个数字长度相同，下标不会越界：</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">const</span> <span class="type">int</span> diff = num<span class="number">1.l</span>ength() - num<span class="number">2.l</span>ength();</span><br><span class="line"><span class="keyword">if</span> (diff &lt; <span class="number">0</span>) &#123;</span><br><span class="line">    <span class="comment">// num1 shorter</span></span><br><span class="line">    num<span class="number">1.</span><span class="built_in">append</span>(-diff, <span class="string">&#x27;0&#x27;</span>);</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="comment">// num2 shorter or same length</span></span><br><span class="line">    num<span class="number">2.</span><span class="built_in">append</span>(diff, <span class="string">&#x27;0&#x27;</span>);</span><br><span class="line">&#125;</span><br><span class="line">cout &lt;&lt; num1 &lt;&lt; endl <span class="comment">// 543210000</span></span><br><span class="line">    &lt;&lt; num2 &lt;&lt; endl; <span class="comment">// 987654321</span></span><br></pre></td></tr></table></figure>
+<h3 id="逐位求和累计进位"><a class="markdownIt-Anchor" href="#逐位求和累计进位"></a> 逐位求和，累计进位</h3>
+<p>首先，为了把<code>'0'</code>、<code>'1'</code>、…转换成<code>0</code>、<code>1</code>、…，可以这样处理：</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">char</span> digit = <span class="string">&#x27;7&#x27;</span>;</span><br><span class="line"><span class="type">int</span> number = digit - <span class="string">&#x27;0&#x27;</span>; <span class="comment">// 7</span></span><br></pre></td></tr></table></figure>
+<p>在此之后，我们取出每一位数字，然后转换成<code>int</code>进行求和（并加上上一位求和可能产生的进位<code>carry</code>），并把当前的进位保存下来。</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">const</span> <span class="type">int</span> max_length = num<span class="number">1.l</span>ength(); <span class="comment">// also num2.length()</span></span><br><span class="line"><span class="type">int</span> carry = <span class="number">0</span>;</span><br><span class="line"><span class="function">string <span class="title">result</span><span class="params">(max_length, <span class="string">&#x27;\0&#x27;</span>)</span></span>; <span class="comment">// Any character is avaiable.</span></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; max_length; i++) &#123;</span><br><span class="line">    <span class="comment">// Example: i is 1, num1[i] is &#x27;4&#x27;, num2[i] is &#x27;8&#x27;...</span></span><br><span class="line">    <span class="comment">// Currently, carry is 1 (from 5 + 9 = 14)</span></span><br><span class="line">    <span class="type">const</span> <span class="type">int</span> sum = <span class="comment">// 13</span></span><br><span class="line">            carry <span class="comment">// 1</span></span><br><span class="line">            + (num1[i] - <span class="string">&#x27;0&#x27;</span>) <span class="comment">// &#x27;4&#x27; - &#x27;0&#x27; = 4</span></span><br><span class="line">            + (num2[i] - <span class="string">&#x27;0&#x27;</span>); <span class="comment">// &#x27;8&#x27; - &#x27;0&#x27; = 8</span></span><br><span class="line">    carry = sum / <span class="number">10</span>; <span class="comment">// 1</span></span><br><span class="line">    result[i] = <span class="built_in">char</span>(sum % <span class="number">10</span> + <span class="string">&#x27;0&#x27;</span>); <span class="comment">// 13 % 10 + &#x27;0&#x27; = &#x27;3&#x27;</span></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">if</span> (carry != <span class="number">0</span>) result += <span class="built_in">char</span>(carry + <span class="string">&#x27;0&#x27;</span>);</span><br><span class="line">cout &lt;&lt; result &lt;&lt; endl; <span class="comment">// 431964321</span></span><br></pre></td></tr></table></figure>
+<p>现在我们计算出了结果，只需要把<code>result</code>反转回去，即可得到答案。</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ranges::<span class="built_in">reverse</span>(result); <span class="comment">// 123469134</span></span><br></pre></td></tr></table></figure>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
@@ -3726,7 +3838,7 @@ M834 80h400000v40h-400000z'/></svg></span></span></span><span class="vlist-s">�
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-09-26 20:14:14" itemprop="dateModified" datetime="2026-09-26T20:14:14+08:00">2026-09-26</time>
+      <time title="Modified: 2026-12-11 23:15:31" itemprop="dateModified" datetime="2026-12-11T23:15:31+08:00">2026-12-11</time>
     </span>
 
   
@@ -3735,7 +3847,7 @@ M834 80h400000v40h-400000z'/></svg></span></span></span><span class="vlist-s">�
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">Word count in article: </span>
-      <span>771</span>
+      <span>835</span>
     </span>
 </div>
 
@@ -3753,65 +3865,72 @@ M834 80h400000v40h-400000z'/></svg></span></span></span><span class="vlist-s">�
 <p>一般地，同为数据类型，大部分的操作都可以参考<code>int</code>类型变量。</p>
 <h3 id="输入输出"><a class="markdownIt-Anchor" href="#输入输出"></a> 输入/输出</h3>
 <p>如果输入以空格或换行符分隔，可以直接使用<code>cin</code>。</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">string str;</span><br><span class="line">cin &gt;&gt; str;</span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">string str;</span><br><span class="line">cin &gt;&gt; str;</span><br></pre></td></tr></table></figure>
 <p>如果希望输入一整行(包括空格)的话，可以使用<code>getline</code>。</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">string str;</span><br><span class="line"><span class="built_in">getline</span>(cin, str);</span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">string str;</span><br><span class="line"><span class="built_in">getline</span>(cin, str);</span><br></pre></td></tr></table></figure>
 <p><strong>注意：在使用<code>getline</code>前，如果使用过<code>cin</code>，必须先清空输入流！</strong></p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">string str1, str2;</span><br><span class="line">cin &gt;&gt; str1;</span><br><span class="line">cin.<span class="built_in">ignore</span>();</span><br><span class="line"><span class="built_in">getline</span>(cin, str2);</span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">string str1, str2;</span><br><span class="line">cin &gt;&gt; str1;</span><br><span class="line">cin.<span class="built_in">ignore</span>();</span><br><span class="line"><span class="built_in">getline</span>(cin, str2);</span><br></pre></td></tr></table></figure>
 <p>输出直接用<code>cout</code>即可。</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wither_ixg&quot;</span>;</span><br><span class="line">cout &lt;&lt; str &lt;&lt; endl; <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wither_ixg&quot;</span>;</span><br><span class="line">cout &lt;&lt; str &lt;&lt; endl; <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
 <p>由于<code>string</code>并不是C语言的内容(而是C++)，所以<code>scanf</code>和<code>printf</code>不支持<code>string</code><s>当然也有特殊的方法，在此不多展开</s>。</p>
 <h3 id="定义"><a class="markdownIt-Anchor" href="#定义"></a> 定义</h3>
 <p>和<code>int</code>一样，<code>string</code>类型变量也有以下定义方式(任选一种)：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">string part1 = <span class="string">&quot;wither&quot;</span>;</span><br><span class="line"><span class="function">string <span class="title">part2</span><span class="params">(<span class="string">&quot;_&quot;</span>)</span></span>;</span><br><span class="line">string part3&#123;<span class="string">&quot;ixg&quot;</span>&#125;;</span><br><span class="line">cout &lt;&lt; part1 &lt;&lt; part2 &lt;&lt; part3 &lt;&lt; endl; <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">string part1 = <span class="string">&quot;wither&quot;</span>;</span><br><span class="line"><span class="function">string <span class="title">part2</span><span class="params">(<span class="string">&quot;_&quot;</span>)</span></span>;</span><br><span class="line">string part3&#123;<span class="string">&quot;ixg&quot;</span>&#125;;</span><br><span class="line">cout &lt;&lt; part1 &lt;&lt; part2 &lt;&lt; part3 &lt;&lt; endl; <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
 <p>不过特殊的是，<code>string</code>类型还有很多初始化的方法(称为构造函数)，在此额外补充一个常用的：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">string <span class="title">str1</span><span class="params">(<span class="number">5</span>, <span class="string">&#x27;a&#x27;</span>)</span></span>; <span class="comment">// &quot;aaaaa&quot;</span></span><br><span class="line"><span class="function">string <span class="title">str2</span><span class="params">(<span class="number">6</span>, <span class="string">&#x27;b&#x27;</span>)</span></span>; <span class="comment">// &quot;bbbbbb&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">string <span class="title">str1</span><span class="params">(<span class="number">5</span>, <span class="string">&#x27;a&#x27;</span>)</span></span>; <span class="comment">// &quot;aaaaa&quot;</span></span><br><span class="line"><span class="function">string <span class="title">str2</span><span class="params">(<span class="number">6</span>, <span class="string">&#x27;b&#x27;</span>)</span></span>; <span class="comment">// &quot;bbbbbb&quot;</span></span><br></pre></td></tr></table></figure>
 <h3 id="转换"><a class="markdownIt-Anchor" href="#转换"></a> 转换</h3>
 <p>实际使用时，会经常需要将<code>int</code>等类型转化成字符串。</p>
 <p>C++11之后，可以使用<code>to_string</code>函数完成这一操作：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> num = <span class="number">10000</span>;</span><br><span class="line">string str = <span class="built_in">to_string</span>(num); <span class="comment">// &quot;10000&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> num = <span class="number">10000</span>;</span><br><span class="line">string str = <span class="built_in">to_string</span>(num); <span class="comment">// &quot;10000&quot;</span></span><br></pre></td></tr></table></figure>
 <h3 id="基本操作"><a class="markdownIt-Anchor" href="#基本操作"></a> 基本操作</h3>
 <h4 id="获取长度"><a class="markdownIt-Anchor" href="#获取长度"></a> 获取长度</h4>
 <p>使用<code>length</code>(如果你把它看作数组)或<code>size</code>(STL通用的名称)即可，两个函数<strong>没有任何区别</strong>。</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wither_ixg&quot;</span>;</span><br><span class="line"><span class="type">int</span> len1 = str.<span class="built_in">length</span>(); <span class="comment">// 10</span></span><br><span class="line"><span class="type">int</span> len2 = str.<span class="built_in">size</span>(); <span class="comment">// 10</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wither_ixg&quot;</span>;</span><br><span class="line"><span class="type">int</span> len1 = str.<span class="built_in">length</span>(); <span class="comment">// 10</span></span><br><span class="line"><span class="type">int</span> len2 = str.<span class="built_in">size</span>(); <span class="comment">// 10</span></span><br></pre></td></tr></table></figure>
 <h4 id="比较ascii码"><a class="markdownIt-Anchor" href="#比较ascii码"></a> 比较(ASCII码)</h4>
 <p>最简单的比较方式：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str1 = <span class="string">&quot;abc&quot;</span>, str2 = <span class="string">&quot;abd&quot;</span>, str3 = <span class="string">&quot;abe&quot;</span>;</span><br><span class="line">cout &lt;&lt; (str2 &gt; str1) &lt;&lt; endl; <span class="comment">// 1</span></span><br><span class="line">cout &lt;&lt; (str2 &gt; str3) &lt;&lt; endl; <span class="comment">// 0</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str1 = <span class="string">&quot;abc&quot;</span>, str2 = <span class="string">&quot;abd&quot;</span>, str3 = <span class="string">&quot;abe&quot;</span>;</span><br><span class="line">cout &lt;&lt; (str2 &gt; str1) &lt;&lt; endl; <span class="comment">// 1</span></span><br><span class="line">cout &lt;&lt; (str2 &gt; str3) &lt;&lt; endl; <span class="comment">// 0</span></span><br></pre></td></tr></table></figure>
 <p>类似<code>strcmp</code>的比较方式：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str1 = <span class="string">&quot;abc&quot;</span>, str2 = <span class="string">&quot;abd&quot;</span>, str3 = <span class="string">&quot;abe&quot;</span>;</span><br><span class="line">cout &lt;&lt; (str<span class="number">2.</span><span class="built_in">compare</span>(str1)) &lt;&lt; endl; <span class="comment">// 1</span></span><br><span class="line">cout &lt;&lt; (str<span class="number">2.</span><span class="built_in">compare</span>(str3)) &lt;&lt; endl; <span class="comment">// -1</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str1 = <span class="string">&quot;abc&quot;</span>, str2 = <span class="string">&quot;abd&quot;</span>, str3 = <span class="string">&quot;abe&quot;</span>;</span><br><span class="line">cout &lt;&lt; (str<span class="number">2.</span><span class="built_in">compare</span>(str1)) &lt;&lt; endl; <span class="comment">// 1</span></span><br><span class="line">cout &lt;&lt; (str<span class="number">2.</span><span class="built_in">compare</span>(str3)) &lt;&lt; endl; <span class="comment">// -1</span></span><br></pre></td></tr></table></figure>
 <h4 id="添加"><a class="markdownIt-Anchor" href="#添加"></a> 添加</h4>
 <p>下面是一种最简单的做法：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wither&quot;</span>;</span><br><span class="line">str += <span class="string">&#x27;_&#x27;</span>; <span class="comment">// wither_</span></span><br><span class="line">str += <span class="string">&quot;ixg&quot;</span>; <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wither&quot;</span>;</span><br><span class="line">str += <span class="string">&#x27;_&#x27;</span>; <span class="comment">// wither_</span></span><br><span class="line">str += <span class="string">&quot;ixg&quot;</span>; <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
+<p>或者使用<code>append</code>函数：</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;test&quot;</span>;</span><br><span class="line">str.<span class="built_in">append</span>(<span class="number">5</span>, <span class="string">&#x27;t&#x27;</span>); <span class="comment">// testttttt</span></span><br><span class="line">str.<span class="built_in">append</span>(<span class="string">&quot;uuuu&quot;</span>); <span class="comment">// testtttttuuuu</span></span><br></pre></td></tr></table></figure>
 <p>如果想在指定位置插入，使用<code>insert</code>。</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;_ixg&quot;</span>;</span><br><span class="line">str.<span class="built_in">insert</span>(<span class="number">0</span>, <span class="string">&quot;w&quot;</span>); <span class="comment">// w_ixg</span></span><br><span class="line">str.<span class="built_in">insert</span>(<span class="number">1</span>, <span class="string">&quot;ither&quot;</span>); <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;_ixg&quot;</span>;</span><br><span class="line">str.<span class="built_in">insert</span>(<span class="number">0</span>, <span class="string">&quot;w&quot;</span>); <span class="comment">// w_ixg</span></span><br><span class="line">str.<span class="built_in">insert</span>(<span class="number">1</span>, <span class="string">&quot;ither&quot;</span>); <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
 <h4 id="删除"><a class="markdownIt-Anchor" href="#删除"></a> 删除</h4>
 <p>使用<code>erase(from, len)</code>，其中<code>from</code>代表从哪开始，<code>len</code>代表长度：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;withhhhhhhher_ixg&quot;</span>;</span><br><span class="line"><span class="comment">// Hint:          ^^^^^^^</span></span><br><span class="line">str.<span class="built_in">erase</span>(<span class="number">4</span>, <span class="number">7</span>); <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;withhhhhhhher_ixg&quot;</span>;</span><br><span class="line"><span class="comment">// Hint:          ^^^^^^^</span></span><br><span class="line">str.<span class="built_in">erase</span>(<span class="number">4</span>, <span class="number">7</span>); <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
 <h4 id="替换"><a class="markdownIt-Anchor" href="#替换"></a> 替换</h4>
 <p>使用<code>replace(from, len, str)</code>，其中<code>from</code>代表从哪开始，<code>len</code>代表长度，<code>str</code>代表要替换成什么字符串：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;with++++++++ixg&quot;</span>;</span><br><span class="line"><span class="comment">// Hint:          ^^^^^^^^</span></span><br><span class="line">str.<span class="built_in">replace</span>(<span class="number">4</span>, <span class="number">8</span>, <span class="string">&quot;er_&quot;</span>); <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;with++++++++ixg&quot;</span>;</span><br><span class="line"><span class="comment">// Hint:          ^^^^^^^^</span></span><br><span class="line">str.<span class="built_in">replace</span>(<span class="number">4</span>, <span class="number">8</span>, <span class="string">&quot;er_&quot;</span>); <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
 <h4 id="获取字符"><a class="markdownIt-Anchor" href="#获取字符"></a> 获取字符</h4>
 <p>类似于数组：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;abc&quot;</span>;</span><br><span class="line"><span class="type">char</span> ch = str[<span class="number">0</span>]; <span class="comment">// &#x27;a&#x27;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;abc&quot;</span>;</span><br><span class="line"><span class="type">char</span> ch = str[<span class="number">0</span>]; <span class="comment">// &#x27;a&#x27;</span></span><br></pre></td></tr></table></figure>
 <h4 id="查找"><a class="markdownIt-Anchor" href="#查找"></a> 查找</h4>
 <p>使用<code>find</code>和<code>rfind</code>函数，其中<code>r</code>代表从右开始查找。</p>
 <p>以<code>find</code>为例：</p>
 <ul>
 <li>如果使用<code>find(str)</code>，代表从左到右查询第一次遇到字符串<code>str</code>的位置。</li>
 </ul>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wither_ixg&quot;</span>;</span><br><span class="line">str.<span class="built_in">find</span>(<span class="string">&quot;i&quot;</span>); <span class="comment">// 1</span></span><br><span class="line">str.<span class="built_in">rfind</span>(<span class="string">&quot;i&quot;</span>); <span class="comment">// 7</span></span><br><span class="line">str.<span class="built_in">rfind</span>(<span class="string">&quot;ixg&quot;</span>); <span class="comment">// 7</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wither_ixg&quot;</span>;</span><br><span class="line">str.<span class="built_in">find</span>(<span class="string">&quot;i&quot;</span>); <span class="comment">// 1</span></span><br><span class="line">str.<span class="built_in">rfind</span>(<span class="string">&quot;i&quot;</span>); <span class="comment">// 7</span></span><br><span class="line">str.<span class="built_in">rfind</span>(<span class="string">&quot;ixg&quot;</span>); <span class="comment">// 7</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>如果使用<code>find(str, from)</code>，代表从<code>from</code>的下标开始，查询第一次遇到字符串<code>str</code>的位置。</li>
 </ul>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wither_ixg&quot;</span>;</span><br><span class="line"><span class="comment">// Hint:             |--&gt;</span></span><br><span class="line">str.<span class="built_in">find</span>(<span class="string">&quot;i&quot;</span>, <span class="number">7</span>); <span class="comment">// 7</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wither_ixg&quot;</span>;</span><br><span class="line"><span class="comment">// Hint:             |--&gt;</span></span><br><span class="line">str.<span class="built_in">find</span>(<span class="string">&quot;i&quot;</span>, <span class="number">7</span>); <span class="comment">// 7</span></span><br></pre></td></tr></table></figure>
 <p>特别地，如果<code>find</code>函数找不到匹配的位置，会返回一个很大的整数<code>string::npos</code>，也就是<code>18446744073709551615</code>。</p>
 <p>注：<code>string::npos</code>就是一个普通的整型常量，只是形式上有些奇怪？</p>
 <h4 id="截取"><a class="markdownIt-Anchor" href="#截取"></a> 截取</h4>
 <p>使用<code>substr(from, len)</code>，其中<code>from</code>代表从哪开始，<code>len</code>代表长度：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wwwwither_ixgggg&quot;</span>;</span><br><span class="line"><span class="comment">// Hint:         ^^^^^^^^^^</span></span><br><span class="line">string new_str = str.<span class="built_in">substr</span>(<span class="number">3</span>, <span class="number">10</span>); <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;wwwwither_ixgggg&quot;</span>;</span><br><span class="line"><span class="comment">// Hint:         ^^^^^^^^^^</span></span><br><span class="line">string new_str = str.<span class="built_in">substr</span>(<span class="number">3</span>, <span class="number">10</span>); <span class="comment">// wither_ixg</span></span><br></pre></td></tr></table></figure>
 <h4 id="排序"><a class="markdownIt-Anchor" href="#排序"></a> 排序</h4>
 <p>和<code>vector</code>类似，可使用<code>sort</code>排序：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;qazwsxedcrfvtgbyhnujmikolp&quot;</span>;</span><br><span class="line"><span class="built_in">sort</span>(str.<span class="built_in">begin</span>(), str.<span class="built_in">end</span>());</span><br><span class="line">cout &lt;&lt; str &lt;&lt; endl; <span class="comment">// abcdefghijklmnopqrstuvwxyz</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;qazwsxedcrfvtgbyhnujmikolp&quot;</span>;</span><br><span class="line"><span class="built_in">sort</span>(str.<span class="built_in">begin</span>(), str.<span class="built_in">end</span>());</span><br><span class="line">cout &lt;&lt; str &lt;&lt; endl; <span class="comment">// abcdefghijklmnopqrstuvwxyz</span></span><br></pre></td></tr></table></figure>
+<h4 id="反转"><a class="markdownIt-Anchor" href="#反转"></a> 反转</h4>
+<p>反转可以使用<code>reverse</code>，用法类似<code>sort</code>（也就是说，任何可以使用<code>sort</code>的地方都可以使用<code>reverse</code>）：</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;zyxwvutsrqponmlkjihgfedcba&quot;</span>;</span><br><span class="line"><span class="built_in">reverse</span>(str.<span class="built_in">begin</span>(), str.<span class="built_in">end</span>());</span><br><span class="line">cout &lt;&lt; str &lt;&lt; endl; <span class="comment">// abcdefghijklmnopqrstuvwxyz</span></span><br></pre></td></tr></table></figure>
+<p>另一种方式是使用<code>ranges::reverse</code></p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string str = <span class="string">&quot;zyxwvutsrqponmlkjihgfedcba&quot;</span>;</span><br><span class="line">ranges::<span class="built_in">reverse</span>(str);</span><br><span class="line">cout &lt;&lt; str &lt;&lt; endl; <span class="comment">// abcdefghijklmnopqrstuvwxyz</span></span><br></pre></td></tr></table></figure>
 <h2 id="总结"><a class="markdownIt-Anchor" href="#总结"></a> 总结</h2>
 <table>
 <thead>
@@ -3867,159 +3986,13 @@ M834 80h400000v40h-400000z'/></svg></span></span></span><span class="vlist-s">�
 <td><code>sort(str.begin(), str.end())</code></td>
 <td>类似<code>vector</code>的排序</td>
 </tr>
+<tr>
+<td>反转</td>
+<td><code>reverse(str.begin(), str.end())</code>/<code>ranges::reverse(str)</code></td>
+<td>用法类似<code>sort</code></td>
+</tr>
 </tbody>
 </table>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://www.stellortus.top/blog/5b862b682b5e/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/./images/avatar.jpg">
-      <meta itemprop="name" content="Stellortus">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Stellortus">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | Stellortus">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/blog/5b862b682b5e/" class="post-title-link" itemprop="url">VSCode配置C++开发环境</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2025-03-16 22:17:34" itemprop="dateCreated datePublished" datetime="2025-03-16T22:17:34+08:00">2025-03-16</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-07-18 00:44:12" itemprop="dateModified" datetime="2026-07-18T00:44:12+08:00">2026-07-18</time>
-    </span>
-
-  
-    <span class="post-meta-item" title="Word count in article">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-word"></i>
-      </span>
-      <span class="post-meta-item-text">Word count in article: </span>
-      <span>846</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h2 id="准备工作"><a class="markdownIt-Anchor" href="#准备工作"></a> 准备工作</h2>
-<p>需要下载的内容：</p>
-<ul>
-<li><a target="_blank" rel="noopener" href="https://code.visualstudio.com/sha/download?build=stable&amp;os=win32-x64-user">VSCode安装包</a></li>
-<li><a target="_blank" rel="noopener" href="https://files.1f0.de/mingw/mingw-w64-gcc-9.3-stable-r32.7z">MinGW w64 GCC编译器(镜像链接)</a></li>
-<li><a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/LLVM-18.1.8-win64.exe">LLVM(格式化工具，可选)</a>(<a target="_blank" rel="noopener" href="https://ghproxy.net/https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/LLVM-18.1.8-win64.exe">镜像链接</a>)</li>
-</ul>
-<h2 id="主编译器配置"><a class="markdownIt-Anchor" href="#主编译器配置"></a> 主编译器配置</h2>
-<h3 id="配置"><a class="markdownIt-Anchor" href="#配置"></a> 配置</h3>
-<p>解压<code>gcc-9.3.0.tar.gz</code>到一个位置，点进去找到<code>bin</code>文件夹，在里面有<code>g++.exe</code>这个文件，此时复制路径(点击地址栏空白处即可复制)。</p>
-<p>右键此电脑→属性→高级系统设置→环境变量→在系统变量里找到Path→编辑→新建→把刚才的路径粘贴进去即可。</p>
-<h3 id="测试"><a class="markdownIt-Anchor" href="#测试"></a> 测试</h3>
-<p>按下<code>Win+R</code>，输入<code>cmd</code>并回车，输入以下内容：</p>
-<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">g++ -v</span><br></pre></td></tr></table></figure>
-<p>之后应该显示相关的版本信息，说明配置成功了。</p>
-<h2 id="格式化编译器配置可选"><a class="markdownIt-Anchor" href="#格式化编译器配置可选"></a> 格式化编译器配置(可选)</h2>
-<p>打开<code>LLVM-18.1.8-win64.exe</code>，选择<code>Add LLVM to the system PATH for all users</code>，继续安装即可。</p>
-<h2 id="vscode-配置"><a class="markdownIt-Anchor" href="#vscode-配置"></a> VSCode 配置</h2>
-<h3 id="基本操作"><a class="markdownIt-Anchor" href="#基本操作"></a> 基本操作</h3>
-<p>安装好 VSCode 之后，可以右键文件夹用 Code 打开(这里的 Code 就是 VSCode)，或者把文件夹拖到 VSCode 图标上面打开，作为项目文件夹。</p>
-<p>最左边的五个按钮中，主要使用最上面的<strong>资源管理器</strong>(显示文件夹的各种层级结构)和最下面的<strong>插件</strong>。</p>
-<p>首先，可以在插件中下载简体中文，插件名称为<code>Chinese (Simplified) (简体中文) Language Pack for Visual Studio Code</code>。</p>
-<p>把鼠标移动到<strong>资源管理器</strong>中项目文件夹名称的位置，右边会出现四个按键。</p>
-<ul>
-<li>新建文件(需要加扩展名)</li>
-<li>新建文件夹</li>
-<li>刷新</li>
-<li>折叠</li>
-</ul>
-<p>新建文件之后，打开即可编辑内容。</p>
-<ul>
-<li>单击是临时打开，当打开下一个文件时会关闭临时打开的这个文件。</li>
-<li>双击是永久打开。</li>
-</ul>
-<p>当然，右键也可以创建文件/子文件夹。</p>
-<h3 id="编译运行"><a class="markdownIt-Anchor" href="#编译运行"></a> 编译&amp;运行</h3>
-<p>掌握简单命令很重要！按下快捷键<code>Ctrl+J</code>，即可调出终端。</p>
-<h4 id="切换文件夹命令"><a class="markdownIt-Anchor" href="#切换文件夹命令"></a> 切换文件夹命令</h4>
-<p>一般使用相对路径。</p>
-<p><code>cd 路径名称</code>，即可切换到对应子文件夹，<code>.</code>代表本层文件夹，<code>..</code>代表上层文件夹。</p>
-<h4 id="编译命令"><a class="markdownIt-Anchor" href="#编译命令"></a> 编译命令</h4>
-<p><code>g++ cpp文件名(含.cpp) -o 输出文件名(不含.exe) -o2</code><br />
-<code>g++ cpp文件名(含.cpp) -o 输出文件名(不含.exe) -o2</code><br />
-<code>g++ cpp文件名(含.cpp) -o 输出文件名(不含.exe) -o2</code></p>
-<p>重要的事情说三遍！</p>
-<p>其中<code>-o2</code>是指开启 <code>O2</code> 优化的意思。</p>
-<h4 id="运行命令"><a class="markdownIt-Anchor" href="#运行命令"></a> 运行命令</h4>
-<p>直接输入<code>exe</code>文件的名称就可以了。特别的，在<code>Powershell</code>环境下需要输入<code>.\xxx.exe</code>。</p>
-<h3 id="安装插件"><a class="markdownIt-Anchor" href="#安装插件"></a> 安装插件</h3>
-<p>下载以下插件：</p>
-<ul>
-<li>
-<p><code>C/C++</code>、<code>C/C++ Extension Pack</code>、<code>C/C++ Themes</code>，提供高亮显示等基本操作。</p>
-</li>
-<li>
-<p><code>Code Runner</code>(可选)，运行文件。</p>
-</li>
-<li>
-<p><code>Clang-Format</code>(可选)，格式化文件。</p>
-</li>
-</ul>
-<p>如果没下载<code>Code Runner</code>，可以手动输入命令编译运行代码。</p>
-<p>在左下角的设置中，搜索<code>code-runner.executorMap</code>，选择在 <code>settings.json</code> 中编辑，找到<code>C++</code>一行，根据上面的内容编辑冒号后面的命令。</p>
-<p>这个插件提供了一些变量以适配不同的文件名，下面我给出一段示例命令作为参考：</p>
-<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">g++ $fileName -o $fileNameWithoutExt -o2 &amp;&amp; .\\$fileNameWithoutExt</span><br></pre></td></tr></table></figure>
-<h3 id="格式化可选"><a class="markdownIt-Anchor" href="#格式化可选"></a> 格式化(可选)</h3>
-<p>格式化的作用就是为了让代码有一个统一的风格，更整洁好看。</p>
-<p>在项目文件夹的根目录下，新建<code>.clang-format</code>文件，在里面编辑格式化的方案。</p>
-<p>这里我提供一个我在使用的格式化方案，链接见<a href="/.clang-format">此处</a>。</p>
 
       
     </div>
