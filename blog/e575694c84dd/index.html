@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"www.stellortus.top","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.28.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="前言总所周知，int的上限是 $2147483647$，long long的上限约为 $9.2234 \times 10^{18}$，如果需要更高范围的整数…？ int128前面的文章提及过int128，虽然这是一种好的选择，但是它也是有范围的（$1.7014e+38$），超出这个范围，只能选择别的方式了。 字符串高精既然整数天然存在上限，那么不妨使用字符串来存储一个特别特别大的整数，因为我们可以">
+    <meta name="description" content="前言总所周知，int的上限是 $2147483647$，long long的上限约为 $9.2234 \times 10^{18}$，如果需要更高范围的整数…？ int128前面的文章提及过int128，虽然这是一种好的选择，但是它也是有范围的（$1.7014 \times 10^{38}$），超出这个范围，只能选择别的方式了。 字符串高精既然整数天然存在上限，那么不妨使用字符串来存储一个特别特别">
 <meta property="og:type" content="article">
 <meta property="og:title" content="算法-高精度">
 <meta property="og:url" content="https://www.stellortus.top/blog/e575694c84dd/index.html">
 <meta property="og:site_name" content="Stellortus">
-<meta property="og:description" content="前言总所周知，int的上限是 $2147483647$，long long的上限约为 $9.2234 \times 10^{18}$，如果需要更高范围的整数…？ int128前面的文章提及过int128，虽然这是一种好的选择，但是它也是有范围的（$1.7014e+38$），超出这个范围，只能选择别的方式了。 字符串高精既然整数天然存在上限，那么不妨使用字符串来存储一个特别特别大的整数，因为我们可以">
+<meta property="og:description" content="前言总所周知，int的上限是 $2147483647$，long long的上限约为 $9.2234 \times 10^{18}$，如果需要更高范围的整数…？ int128前面的文章提及过int128，虽然这是一种好的选择，但是它也是有范围的（$1.7014 \times 10^{38}$），超出这个范围，只能选择别的方式了。 字符串高精既然整数天然存在上限，那么不妨使用字符串来存储一个特别特别">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T14:18:09.000Z">
-<meta property="article:modified_time" content="2026-12-12T15:31:20.543Z">
+<meta property="article:modified_time" content="2026-12-12T15:45:45.420Z">
 <meta property="article:author" content="Stellortus">
 <meta property="article:tag" content="Algorithm">
 <meta name="twitter:card" content="summary">
@@ -288,7 +288,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-12-12 23:31:20" itemprop="dateModified" datetime="2026-12-12T23:31:20+08:00">2026-12-12</time>
+      <time title="Modified: 2026-12-12 23:45:45" itemprop="dateModified" datetime="2026-12-12T23:45:45+08:00">2026-12-12</time>
     </span>
 
   
@@ -304,7 +304,7 @@
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">Word count in article: </span>
-      <span>1.8k</span>
+      <span>3k</span>
     </span>
 </div>
 
@@ -315,7 +315,7 @@
     
     
     <div class="post-body" itemprop="articleBody"><h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>总所周知，<code>int</code>的上限是 $2147483647$，<code>long long</code>的上限约为 $9.2234 \times 10^{18}$，如果需要更高范围的整数…？</p>
-<h2 id="int128"><a href="#int128" class="headerlink" title="int128"></a>int128</h2><p><a href="/blog/80d8470fb88b">前面的文章</a>提及过<code>int128</code>，虽然这是一种好的选择，但是它也是有范围的（$1.7014e+38$），超出这个范围，只能选择别的方式了。</p>
+<h2 id="int128"><a href="#int128" class="headerlink" title="int128"></a>int128</h2><p><a href="/blog/80d8470fb88b">前面的文章</a>提及过<code>int128</code>，虽然这是一种好的选择，但是它也是有范围的（$1.7014 \times 10^{38}$），超出这个范围，只能选择别的方式了。</p>
 <h2 id="字符串高精"><a href="#字符串高精" class="headerlink" title="字符串高精"></a>字符串高精</h2><p>既然整数天然存在上限，那么不妨使用<strong>字符串</strong>来存储一个特别特别大的整数，因为我们可以认为字符串是没有长度上限的。</p>
 <p>为了方便，字符串我们一律选用 C++ 中的<code>std::string</code>而不是<code>char[]</code>。有关它的详细教程，请见<a href="/blog/2cfe2e25e5bd">算法-字符串string</a>。</p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">string number = <span class="string">&quot;12345678901234567890&quot;</span>;</span><br></pre></td></tr></table></figure>
