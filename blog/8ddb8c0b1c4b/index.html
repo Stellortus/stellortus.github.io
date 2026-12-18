@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Lite:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Jetbrains+Mono:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"www.stellortus.top","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.28.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文章由 GPT-6.3 Astra 创作    求解微分方程时，第一步往往是把它化成自己会解的形式。例如 $y&#39;&#x3D;(x+y)^2$ 中的 $x$ 和 $y$ 很难直接分开，但把 $x+y$ 看成一个整体，求导后就能分离变量。下面从这些可以直接观察到的特征出发，说明怎样选择方法，再把每种方法算到结果。 拿到微分方程后，先看什么从具体式子判断方向   具体方程 从式子中观察什么 第一步    $y&#39;">
+<meta property="og:type" content="article">
+<meta property="og:title" content="常用微分方程解法总结">
+<meta property="og:url" content="https://www.stellortus.top/blog/8ddb8c0b1c4b/index.html">
+<meta property="og:site_name" content="Stellortus">
+<meta property="og:description" content="本文章由 GPT-6.3 Astra 创作    求解微分方程时，第一步往往是把它化成自己会解的形式。例如 $y&#39;&#x3D;(x+y)^2$ 中的 $x$ 和 $y$ 很难直接分开，但把 $x+y$ 看成一个整体，求导后就能分离变量。下面从这些可以直接观察到的特征出发，说明怎样选择方法，再把每种方法算到结果。 拿到微分方程后，先看什么从具体式子判断方向   具体方程 从式子中观察什么 第一步    $y&#39;">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-18T14:21:18.000Z">
+<meta property="article:modified_time" content="2026-12-18T14:21:18.883Z">
+<meta property="article:author" content="Stellortus">
+<meta property="article:tag" content="math">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://www.stellortus.top/blog/8ddb8c0b1c4b/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://www.stellortus.top/blog/8ddb8c0b1c4b/","path":"blog/8ddb8c0b1c4b/","title":"常用微分方程解法总结"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>常用微分方程解法总结 | Stellortus</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+  <script src="/js/third-party/pace.js" defer></script>
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/style.css" />
+<link rel="stylesheet" href="//cdn.bootcss.com/highlight.js/9.2.0/styles/github.min.css">
+<script src="//cdn.bootcss.com/highlight.js/9.2.0/highlight.min.js"></script>
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --></head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Stellortus</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-blog"><a href="/blog/archives/" rel="section"><i class="fa fa-pencil fa-fw"></i>Blog</a></li><li class="menu-item menu-item-links"><a href="/links/" rel="section"><i class="fa fa-link fa-fw"></i>Links</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8B%BF%E5%88%B0%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E5%90%8E%EF%BC%8C%E5%85%88%E7%9C%8B%E4%BB%80%E4%B9%88"><span class="nav-number">1.</span> <span class="nav-text">拿到微分方程后，先看什么</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%8E%E5%85%B7%E4%BD%93%E5%BC%8F%E5%AD%90%E5%88%A4%E6%96%AD%E6%96%B9%E5%90%91"><span class="nav-number">1.1.</span> <span class="nav-text">从具体式子判断方向</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E3%80%81%E9%80%9A%E8%A7%A3%E4%B8%8E%E5%88%9D%E5%80%BC"><span class="nav-number">1.2.</span> <span class="nav-text">解、通解与初值</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8E%E9%9D%A2%E5%8F%8D%E5%A4%8D%E7%94%A8%E5%88%B0%E7%9A%84%E5%85%AC%E5%BC%8F"><span class="nav-number">1.3.</span> <span class="nav-text">后面反复用到的公式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B1%82%E5%AF%BC%E3%80%81%E7%A7%AF%E5%88%86%E4%B8%8E%E5%A4%8D%E6%8C%87%E6%95%B0%E9%80%9F%E6%9F%A5"><span class="nav-number">1.4.</span> <span class="nav-text">求导、积分与复指数速查</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%86%E7%A6%BB%E5%8F%98%E9%87%8F%E6%B3%95%EF%BC%88Separation-of-Variables%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">分离变量法（Separation of Variables）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8C%87%E6%95%B0%E5%A2%9E%E9%95%BF%E4%B8%8E-Logistic-%E5%A2%9E%E9%95%BF"><span class="nav-number">2.1.</span> <span class="nav-text">指数增长与 Logistic 增长</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E9%98%B6%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E4%B8%8E%E7%A7%AF%E5%88%86%E5%9B%A0%E5%AD%90%EF%BC%88Integrating-Factor%EF%BC%89"><span class="nav-number">3.</span> <span class="nav-text">一阶线性方程与积分因子（Integrating Factor）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E6%95%B0%E5%8F%98%E6%98%93%E6%B3%95%EF%BC%88Variation-of-Constants%EF%BC%89"><span class="nav-number">3.1.</span> <span class="nav-text">常数变易法（Variation of Constants）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8%E5%8F%98%E9%87%8F%E4%BB%A3%E6%8D%A2%E6%8A%8A%E9%99%8C%E7%94%9F%E6%96%B9%E7%A8%8B%E5%8C%96%E6%88%90%E5%B7%B2%E7%9F%A5%E7%B1%BB%E5%9E%8B"><span class="nav-number">4.</span> <span class="nav-text">用变量代换把陌生方程化成已知类型</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AF%94%E5%80%BC%E5%9E%8B%E9%BD%90%E6%AC%A1%E6%96%B9%E7%A8%8B%EF%BC%88Homogeneous-First-Order-Equation%EF%BC%89"><span class="nav-number">4.1.</span> <span class="nav-text">比值型齐次方程（Homogeneous First-Order Equation）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BA%BF%E6%80%A7%E7%BB%84%E5%90%88%E4%BB%A3%E6%8D%A2"><span class="nav-number">4.2.</span> <span class="nav-text">线性组合代换</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Bernoulli-%E6%96%B9%E7%A8%8B"><span class="nav-number">4.3.</span> <span class="nav-text">Bernoulli 方程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%8D%A2%E8%87%AA%E5%8F%98%E9%87%8F%E4%B8%8E%E5%9B%A0%E5%8F%98%E9%87%8F"><span class="nav-number">4.4.</span> <span class="nav-text">交换自变量与因变量</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%86%E5%AD%90%E3%80%81%E5%88%86%E6%AF%8D%E9%83%BD%E6%98%AF%E4%B8%80%E6%AC%A1%E5%BC%8F"><span class="nav-number">4.5.</span> <span class="nav-text">分子、分母都是一次式</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%AB%98%E9%98%B6%E6%96%B9%E7%A8%8B%E7%9A%84%E9%99%8D%E9%98%B6%E6%B3%95%EF%BC%88Reduction-of-Order%EF%BC%89"><span class="nav-number">5.</span> <span class="nav-text">高阶方程的降阶法（Reduction of Order）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%AA%E7%BB%99%E5%87%BA%E6%9C%80%E9%AB%98%E9%98%B6%E5%AF%BC%E6%95%B0%EF%BC%8C%E8%BF%9E%E7%BB%AD%E7%A7%AF%E5%88%86"><span class="nav-number">5.1.</span> <span class="nav-text">只给出最高阶导数，连续积分</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%BA%E5%B0%91-%EF%BC%8C%E4%BB%A4"><span class="nav-number">5.2.</span> <span class="nav-text">缺少 $y$，令 $p(x)&#x3D;y&#39;$</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%BA%E5%B0%91-%EF%BC%8C%E4%BB%A4-1"><span class="nav-number">5.3.</span> <span class="nav-text">缺少 $x$，令 $p(y)&#x3D;y&#39;$</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%AB%98%E9%98%B6%E7%BA%BF%E6%80%A7%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E8%A7%A3%E7%9A%84%E7%BB%93%E6%9E%84"><span class="nav-number">6.</span> <span class="nav-text">高阶线性微分方程解的结构</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BA%BF%E6%80%A7%E5%8F%A0%E5%8A%A0%E4%B8%8E%E5%9F%BA%E6%9C%AC%E8%A7%A3%E7%BB%84"><span class="nav-number">6.1.</span> <span class="nav-text">线性叠加与基本解组</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%97%E6%96%AF%E5%9F%BA%E8%A1%8C%E5%88%97%E5%BC%8F%EF%BC%88Wronskian%EF%BC%89"><span class="nav-number">6.2.</span> <span class="nav-text">朗斯基行列式（Wronskian）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9D%9E%E9%BD%90%E6%AC%A1%E9%80%9A%E8%A7%A3%E4%B8%8E%E5%8F%A0%E5%8A%A0%E5%8E%9F%E7%90%86"><span class="nav-number">6.3.</span> <span class="nav-text">非齐次通解与叠加原理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E7%B3%BB%E6%95%B0%E9%BD%90%E6%AC%A1%E7%BA%BF%E6%80%A7%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B"><span class="nav-number">7.</span> <span class="nav-text">常系数齐次线性微分方程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%89%B9%E5%BE%81%E6%96%B9%E7%A8%8B%EF%BC%88Characteristic-Equation%EF%BC%89"><span class="nav-number">7.1.</span> <span class="nav-text">特征方程（Characteristic Equation）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%87%8D%E6%A0%B9%E5%92%8C%E5%A4%8D%E6%A0%B9%E7%9A%84%E6%9D%A5%E6%BA%90"><span class="nav-number">7.2.</span> <span class="nav-text">重根和复根的来源</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%8E%E8%A7%A3%E5%8F%8D%E6%8E%A8%E6%96%B9%E7%A8%8B"><span class="nav-number">7.3.</span> <span class="nav-text">从解反推方程</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9D%9E%E9%BD%90%E6%AC%A1%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%BE%85%E5%AE%9A%E7%B3%BB%E6%95%B0%E6%B3%95%EF%BC%88Method-of-Undetermined-Coefficients%EF%BC%89"><span class="nav-number">8.</span> <span class="nav-text">非齐次方程与待定系数法（Method of Undetermined Coefficients）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%88%E7%9C%8B%E5%B8%B8%E6%95%B0%E5%92%8C%E5%A4%9A%E9%A1%B9%E5%BC%8F"><span class="nav-number">8.1.</span> <span class="nav-text">先看常数和多项式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E4%B8%80%E4%B8%AA%E5%B7%A6%E7%AB%AF%EF%BC%8C%E5%8F%B3%E7%AB%AF%E6%8D%A2%E4%B8%80%E4%B8%AA%E6%8C%87%E6%95%B0%E4%BC%9A%E6%80%8E%E6%A0%B7"><span class="nav-number">8.2.</span> <span class="nav-text">同一个左端，右端换一个指数会怎样</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%AC%A1%E6%95%B0%E5%92%8C%E7%89%B9%E5%BE%81%E6%A0%B9%E9%87%8D%E6%95%B0%E5%88%86%E5%88%AB%E5%86%B3%E5%AE%9A%E4%BB%80%E4%B9%88"><span class="nav-number">8.3.</span> <span class="nav-text">多项式次数和特征根重数分别决定什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A3%E5%BC%A6%E3%80%81%E4%BD%99%E5%BC%A6%E4%B8%8E%E5%85%B1%E6%8C%AF%EF%BC%88Resonance%EF%BC%89"><span class="nav-number">8.4.</span> <span class="nav-text">正弦、余弦与共振（Resonance）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E4%B8%80%E9%81%93%E9%A2%98%E7%9A%84%E5%AE%9E%E6%95%B0%E6%B3%95%E5%92%8C%E5%A4%8D%E6%95%B0%E6%B3%95"><span class="nav-number">8.5.</span> <span class="nav-text">同一道题的实数法和复数法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%89%B9%E8%A7%A3%E5%BD%A2%E5%BC%8F%E9%80%9F%E6%9F%A5"><span class="nav-number">8.6.</span> <span class="nav-text">特解形式速查</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%98%E7%B3%BB%E6%95%B0%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%B8%B8%E6%95%B0%E5%8F%98%E6%98%93%E6%B3%95"><span class="nav-number">9.</span> <span class="nav-text">变系数线性方程与常数变易法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Euler-%E6%96%B9%E7%A8%8B"><span class="nav-number">9.1.</span> <span class="nav-text">Euler 方程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B7%B2%E7%9F%A5%E4%B8%80%E4%B8%AA%E8%A7%A3%EF%BC%8C%E5%86%8D%E6%89%BE%E7%AC%AC%E4%BA%8C%E4%B8%AA%E8%A7%A3"><span class="nav-number">9.2.</span> <span class="nav-text">已知一个解，再找第二个解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E6%95%B0%E5%8F%98%E6%98%93%E6%B3%95%E6%B1%82%E4%B8%80%E8%88%AC%E5%8F%B3%E7%AB%AF%E7%9A%84%E7%89%B9%E8%A7%A3"><span class="nav-number">9.3.</span> <span class="nav-text">常数变易法求一般右端的特解</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BA%BF%E6%80%A7%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E7%BB%84%EF%BC%88%E9%80%89%E5%AD%A6%EF%BC%89"><span class="nav-number">10.</span> <span class="nav-text">线性微分方程组（选学）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B6%88%E5%85%83%E6%B3%95"><span class="nav-number">10.1.</span> <span class="nav-text">消元法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%89%B9%E5%BE%81%E5%80%BC%E3%80%81%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E5%9F%BA%E8%A7%A3%E7%9F%A9%E9%98%B5"><span class="nav-number">10.2.</span> <span class="nav-text">特征值、特征向量与基解矩阵</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9D%9E%E9%BD%90%E6%AC%A1%E6%96%B9%E7%A8%8B%E7%BB%84"><span class="nav-number">10.3.</span> <span class="nav-text">非齐次方程组</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E5%BA%94%E7%94%A8%E9%A2%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E5%BB%BA%E7%AB%8B%E6%96%B9%E7%A8%8B"><span class="nav-number">11.</span> <span class="nav-text">微分方程应用题，怎样建立方程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%BA%E5%8F%A3%E5%A2%9E%E9%95%BF%E4%B8%8E%E4%BC%A0%E6%92%AD"><span class="nav-number">11.1.</span> <span class="nav-text">人口增长与传播</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Newton-%E5%86%B7%E5%8D%B4%E5%AE%9A%E5%BE%8B"><span class="nav-number">11.2.</span> <span class="nav-text">Newton 冷却定律</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%90%E5%8A%A8%E4%B8%8E%E9%98%BB%E5%8A%9B"><span class="nav-number">11.3.</span> <span class="nav-text">运动与阻力</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B7%B7%E5%90%88%E6%BA%B6%E6%B6%B2"><span class="nav-number">11.4.</span> <span class="nav-text">混合溶液</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B6%B2%E4%BD%93%E6%B5%81%E5%87%BA"><span class="nav-number">11.5.</span> <span class="nav-text">液体流出</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%8E%E5%87%A0%E4%BD%95%E6%9D%A1%E4%BB%B6%E5%BB%BA%E7%AB%8B%E6%96%B9%E7%A8%8B"><span class="nav-number">11.6.</span> <span class="nav-text">从几何条件建立方程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%AB%E7%A7%AF%E5%88%86%E7%9A%84%E7%AD%89%E5%BC%8F"><span class="nav-number">11.7.</span> <span class="nav-text">含积分的等式</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E6%A0%B7%E6%A3%80%E6%9F%A5%E7%AD%94%E6%A1%88"><span class="nav-number">12.</span> <span class="nav-text">怎样检查答案</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%B9%E6%98%93%E8%A2%AB%E5%BF%BD%E7%95%A5%E7%9A%84%E4%B8%A4%E7%A7%8D%E9%94%99%E8%AF%AF"><span class="nav-number">12.1.</span> <span class="nav-text">容易被忽略的两种错误</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Stellortus"
+      src="/./images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Stellortus</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/blog/archives/">
+          <span class="site-state-item-count">73</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">17</span>
+        <span class="site-state-item-name">tags</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/witherixg" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;witherixg" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.luogu.com.cn/user/1240959" title="Luogu → https:&#x2F;&#x2F;www.luogu.com.cn&#x2F;user&#x2F;1240959" rel="noopener me" target="_blank"><i class="fa-solid fa-laptop-code fa-fw"></i>Luogu</a>
+      </span>
+  </div>
+
+  <div class="links-of-recent-posts motion-element">
+    <div class="links-of-recent-posts-title">
+      <i class="fa fa-history fa-fw"></i>
+      最近发布
+    </div>
+    <ul class="links-of-recent-posts-list">
+        <li class="links-of-recent-posts-item">
+          <a href="/blog/8ddb8c0b1c4b/" title="blog&#x2F;8ddb8c0b1c4b&#x2F;">常用微分方程解法总结</a>
+        </li>
+        <li class="links-of-recent-posts-item">
+          <a href="/blog/e575694c84dd/" title="blog&#x2F;e575694c84dd&#x2F;">算法-高精度</a>
+        </li>
+        <li class="links-of-recent-posts-item">
+          <a href="/blog/bee21dafb91c/" title="blog&#x2F;bee21dafb91c&#x2F;">常用积分方法总结</a>
+        </li>
+        <li class="links-of-recent-posts-item">
+          <a href="/blog/35523ea03176/" title="blog&#x2F;35523ea03176&#x2F;">均值不等式部分题型</a>
+        </li>
+        <li class="links-of-recent-posts-item">
+          <a href="/blog/cb02cfdb4347/" title="blog&#x2F;cb02cfdb4347&#x2F;">Windows找不到该文件</a>
+        </li>
+    </ul>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://www.stellortus.top/blog/8ddb8c0b1c4b/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/./images/avatar.jpg">
+      <meta itemprop="name" content="Stellortus">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Stellortus">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="常用微分方程解法总结 | Stellortus">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          常用微分方程解法总结
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-12-18 22:21:18" itemprop="dateCreated datePublished" datetime="2026-12-18T22:21:18+08:00">2026-12-18</time>
+    </span>
+
+  
+    <span class="post-meta-item" title="Views" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">Views: </span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-item" title="Word count in article">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">Word count in article: </span>
+      <span>16k</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><div class="note warning"><p>本文章由 GPT-6.3 Astra 创作</p>
+</div>
+
+
+<p>求解微分方程时，第一步往往是把它化成自己会解的形式。例如 <span class="math-source">$y'=(x+y)^2$</span> 中的 <span class="math-source">$x$</span> 和 <span class="math-source">$y$</span> 很难直接分开，但把 <span class="math-source">$x+y$</span> 看成一个整体，求导后就能分离变量。下面从这些可以直接观察到的特征出发，说明怎样选择方法，再把每种方法算到结果。</p>
+<h2 id="拿到微分方程后，先看什么"><a href="#拿到微分方程后，先看什么" class="headerlink" title="拿到微分方程后，先看什么"></a>拿到微分方程后，先看什么</h2><h3 id="从具体式子判断方向"><a href="#从具体式子判断方向" class="headerlink" title="从具体式子判断方向"></a>从具体式子判断方向</h3><table>
+<thead>
+<tr>
+<th>具体方程</th>
+<th>从式子中观察什么</th>
+<th>第一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-source">$y'=xy$</span></td>
+<td>右端是只含 <span class="math-source">$x$</span> 与只含 <span class="math-source">$y$</span> 的两个因子的乘积</td>
+<td>先检查 <span class="math-source">$y=0$</span>，再分离变量</td>
+</tr>
+<tr>
+<td><span class="math-source">$y'+2y=x$</span></td>
+<td><span class="math-source">$y'$</span> 和 <span class="math-source">$y$</span> 都是一次项，右端只含 <span class="math-source">$x$</span></td>
+<td>乘 <span class="math-source">$\mathrm{e}^{2x}$</span> 凑乘积的导数</td>
+</tr>
+<tr>
+<td><span class="math-source">$y'=x/y+y/x$</span></td>
+<td>两个比值互为倒数</td>
+<td>令 <span class="math-source">$u=y/x$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$y'=(x+y)^2$</span></td>
+<td><span class="math-source">$x+y$</span> 的导数是 <span class="math-source">$1+y'$</span></td>
+<td>令 <span class="math-source">$u=x+y$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$y'-y=x^2y^2$</span></td>
+<td>除以 <span class="math-source">$y^2$</span> 后会出现 <span class="math-source">$y'/y^2$</span></td>
+<td>令 <span class="math-source">$u=1/y$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$y''=1+(y')^2$</span></td>
+<td>只出现 <span class="math-source">$y'$</span> 和 <span class="math-source">$y''$</span></td>
+<td>令 <span class="math-source">$p(x)=y'$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$yy''=(y')^2$</span></td>
+<td>没有显式出现 <span class="math-source">$x$</span></td>
+<td>在可反解的区间令 <span class="math-source">$p(y)=y'$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$y''-3y'+2y=0$</span></td>
+<td>导数前是常数，右端为零</td>
+<td>解 <span class="math-source">$\lambda^2-3\lambda+2=0$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$y''+y=x\cos x$</span></td>
+<td>右端的 <span class="math-source">$\cos x$</span> 已经是齐次解</td>
+<td>先写齐次通解，再判断特解要乘几次 <span class="math-source">$x$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$x^2y''+5xy'+13y=0$</span></td>
+<td>导数的阶数与前面 <span class="math-source">$x$</span> 的次数相同</td>
+<td>令 <span class="math-source">$s=\ln\lvert x\rvert$</span></td>
+</tr>
+</tbody></table>
+<p>一种方程可能有多种解法。例如 <span class="math-source">$y'+2y=0$</span> 可以用积分因子，也可以直接写成 <span class="math-source">$y'=-2y$</span> 后分离变量。每做一次代换，都重新看新方程的结构。</p>
+<h3 id="解、通解与初值"><a href="#解、通解与初值" class="headerlink" title="解、通解与初值"></a>解、通解与初值</h3><p>微分方程中的未知量是函数。以 <span class="math-source">$y''=2$</span> 为例，连续积分得到 <span class="math-source">$y'=2x+C_1$</span> 和 <span class="math-source">$y=x^2+C_1x+C_2$</span>。给定 <span class="math-source">$y(0)=3,\ y'(0)=-1$</span>，就能确定 <span class="math-source">$C_2=3,\ C_1=-1$</span>，得到满足初值的解 <span class="math-source">$y=x^2-x+3$</span>。</p>
+<p>最高阶导数的阶数是方程的<strong>阶</strong>。<span class="math-source">$y''+2x(y')^2=0$</span> 是二阶方程，其中 <span class="math-source">$(y')^2$</span> 使它成为非线性方程。<span class="math-source">$y''+2xy'=0$</span> 则是线性方程，因为未知函数及其导数只以一次项出现，彼此也不相乘。系数可以含自变量。</p>
+<p><strong>通解（general solution）</strong> 描述带任意常数的一族解。<strong>特解（particular solution）</strong> 是其中一个具体解。求非齐次线性方程时，只要先找到一个满足方程的特解，初值留到写出完整通解后再用。</p>
+<h3 id="后面反复用到的公式"><a href="#后面反复用到的公式" class="headerlink" title="后面反复用到的公式"></a>后面反复用到的公式</h3><table>
+<thead>
+<tr>
+<th>公式</th>
+<th>用在什么地方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-source">$(uv)'=u'v+uv'$</span></td>
+<td>积分因子、常数变易、重根</td>
+</tr>
+<tr>
+<td><span class="math-source">$(\ln\lvert u\rvert)'=u'/u$</span>，<span class="math-source">$u\ne0$</span></td>
+<td>分离变量与取对数</td>
+</tr>
+<tr>
+<td><span class="math-source">$(u^r)'=ru^{r-1}u'$</span></td>
+<td>辨认 Bernoulli 代换，注意幂的定义域</td>
+</tr>
+<tr>
+<td><span class="math-source">$(\mathrm{e}^{ax})'=a\mathrm{e}^{ax}$</span></td>
+<td>用特征方程把求导转化为乘法</td>
+</tr>
+<tr>
+<td><span class="math-source">$(\sin bx)'=b\cos bx$</span>，<span class="math-source">$(\cos bx)'=-b\sin bx$</span></td>
+<td>正余弦特解的系数比较</td>
+</tr>
+<tr>
+<td><span class="math-source">$\displaystyle\int\dfrac{\mathrm{d} u}{1+u^2}=\arctan u+C$</span></td>
+<td>代换后的分离变量</td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{i}^2=-1$</span>，<span class="math-source">$\mathrm{e}^{\mathrm{i}\theta}=\cos\theta+\mathrm{i}\sin\theta$</span></td>
+<td>把复指数解写成实数解</td>
+</tr>
+</tbody></table>
+<p>复数除法可将分子分母同乘分母的共轭。例如 <span class="math-source">$\dfrac1{1+2\mathrm{i}}=\dfrac{1-2\mathrm{i}}{1+4}$</span>。取实部时要注意</p>
+<span class="math-source">$\operatorname{Re}[(a+b\mathrm{i})(\cos t+\mathrm{i}\sin t)]=a\cos t-b\sin t$</span>。
+
+<h3 id="求导、积分与复指数速查"><a href="#求导、积分与复指数速查" class="headerlink" title="求导、积分与复指数速查"></a>求导、积分与复指数速查</h3><table>
+<thead>
+<tr>
+<th>观察到的形式</th>
+<th>可以直接使用的关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-source">$u'/u$</span></td>
+<td><span class="math-source">$\displaystyle\int\dfrac{u'}u\,\mathrm{d}x=\ln\lvert u\rvert+C$</span>，取 <span class="math-source">$u\ne0$</span> 的区间</td>
+</tr>
+<tr>
+<td><span class="math-source">$u'\mathrm{e}^{u}$</span></td>
+<td><span class="math-source">$\displaystyle\int u'\mathrm{e}^u\,\mathrm{d}x=\mathrm{e}^u+C$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$x\mathrm{e}^{ax}$</span></td>
+<td>分部积分得 <span class="math-source">$\displaystyle\int x\mathrm{e}^{ax}\,\mathrm{d}x=\mathrm{e}^{ax}\left(\dfrac xa-\dfrac1{a^2}\right)+C$</span>，<span class="math-source">$a\ne0$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$u(x)v(x)$</span> 的二阶导数</td>
+<td><span class="math-source">$(uv)''=u''v+2u'v'+uv''$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$u(x)\mathrm{e}^{ax}$</span> 的一阶导数</td>
+<td><span class="math-source">$(u\mathrm{e}^{ax})'=(u'+au)\mathrm{e}^{ax}$</span></td>
+</tr>
+</tbody></table>
+<p>Euler 公式将指数的实部和虚部分开。若 <span class="math-source">$\alpha,\beta$</span> 为实数，则</p>
+<div class="math-source">$$
+\mathrm{e}^{(\alpha+\mathrm{i}\beta)x}
+=\mathrm{e}^{\alpha x}(\cos\beta x+\mathrm{i}\sin\beta x).
+$$</div>
+
+<p>例如 <span class="math-source">$\mathrm{e}^{2x}\cos 3x$</span> 是 <span class="math-source">$\mathrm{e}^{(2+3\mathrm{i})x}$</span> 的实部，<span class="math-source">$\mathrm{e}^{2x}\sin 3x$</span> 是同一函数的虚部。若外面还有因子 <span class="math-source">$x$</span>，它仍在指数外，指数中的数仍是 <span class="math-source">$2+3\mathrm{i}$</span>。</p>
+<h2 id="分离变量法（Separation-of-Variables）"><a href="#分离变量法（Separation-of-Variables）" class="headerlink" title="分离变量法（Separation of Variables）"></a>分离变量法（Separation of Variables）</h2><p><strong>例</strong>　解 <span class="math-source">$x\,\mathrm{d}y-y\ln x\,\mathrm{d}x=0$</span>。</p>
+<p>由于有 <span class="math-source">$\ln x$</span>，先限定 <span class="math-source">$x&gt;0$</span>。方程写成 <span class="math-source">$y'=\dfrac{\ln x}{x}y$</span> 后，右端已经分成只含 <span class="math-source">$x$</span> 和只含 <span class="math-source">$y$</span> 的两部分。先看 <span class="math-source">$y=0$</span>，它满足原方程。再对 <span class="math-source">$y\ne0$</span> 的情形分离变量，</p>
+<div class="math-source">$$
+\dfrac{\mathrm{d}y}{y}=\dfrac{\ln x}{x}\,\mathrm{d}x,
+\qquad \ln|y|=\dfrac12(\ln x)^2+C_0.
+$$</div>
+
+<p>取指数得 <span class="math-source">$|y|=\mathrm{e}^{C_0}\mathrm{e}^{(\ln x)^2/2}$</span>。把正负号和 <span class="math-source">$\mathrm{e}^{C_0}$</span> 合成一个非零常数，再把零解补回来，得到</p>
+<div class="math-source">$$
+\boxed{y=C\mathrm{e}^{(\ln x)^2/2}},\qquad C\in\mathbb R.
+$$</div>
+
+<p>一般地，<span class="math-source">$y'=f(x)g(y)$</span> 在 <span class="math-source">$g(y)\ne0$</span> 时可写成 <span class="math-source">$\displaystyle\int\dfrac{\mathrm{d}y}{g(y)}=\int f(x)\,\mathrm{d}x$</span>。除法可能排除常值解，最后要逐一检查。</p>
+<p><strong>绝对值和常数怎样处理</strong>　从 <span class="math-source">$\ln|y|=F(x)+C_0$</span> 出发，先得到 <span class="math-source">$|y|=\mathrm{e}^{C_0}\mathrm{e}^{F(x)}$</span>。在 <span class="math-source">$y$</span> 连续且不为零的区间内，符号固定，因此可记 <span class="math-source">$C=\pm\mathrm{e}^{C_0}$</span>。这一步得到的 <span class="math-source">$C$</span> 不能为零，只有检验过原方程允许 <span class="math-source">$y=0$</span>，才能补入零解。若给了初值，符号由初值确定。</p>
+<h3 id="指数增长与-Logistic-增长"><a href="#指数增长与-Logistic-增长" class="headerlink" title="指数增长与 Logistic 增长"></a>指数增长与 Logistic 增长</h3><p><strong>例　比较 <span class="math-source">$N'=rN$</span> 与 <span class="math-source">$N'=rN(1-N/K)$</span>，其中 <span class="math-source">$r,K&gt;0,\ N(0)=N_0&gt;0$</span>。</strong></p>
+<p>第一式的相对增长率 <span class="math-source">$N'/N=r$</span> 恒定。积分得 <span class="math-source">$\ln N=rt+C$</span>，代入初值得 <span class="math-source">$N=N_0\mathrm{e}^{rt}$</span>。第二式的相对增长率随 <span class="math-source">$N$</span> 增大而降低。先保留常值解 <span class="math-source">$N=0,K$</span>，再拆分</p>
+<div class="math-source">$$
+\dfrac{1}{N(1-N/K)}=\dfrac1N+\dfrac1{K-N}.
+$$</div>
+
+<p>积分得 <span class="math-source">$\ln\left|\dfrac{N}{K-N}\right|=rt+C$</span>，所以 <span class="math-source">$\dfrac{N}{K-N}=A\mathrm{e}^{rt}$</span>。解出 <span class="math-source">$N$</span> 并代入初值，</p>
+<div class="math-source">$$
+\boxed{N(t)=\dfrac K{1+(K/N_0-1)\mathrm{e}^{-rt}}}.
+$$</div>
+
+<p>当 <span class="math-source">$0&lt;N_0&lt;K$</span> 时，曲线从 <span class="math-source">$N_0$</span> 向上趋近 <span class="math-source">$K$</span>。因为 <span class="math-source">$rN(1-N/K)$</span> 在 <span class="math-source">$N=K/2$</span> 处最大，所以从 <span class="math-source">$K/2$</span> 以下开始时先加速后减速。若 <span class="math-source">$N_0&gt;K$</span>，则向下趋近 <span class="math-source">$K$</span>。</p>
+<h2 id="一阶线性方程与积分因子（Integrating-Factor）"><a href="#一阶线性方程与积分因子（Integrating-Factor）" class="headerlink" title="一阶线性方程与积分因子（Integrating Factor）"></a>一阶线性方程与积分因子（Integrating Factor）</h2><p><strong>例</strong>　解 <span class="math-source">$(1+x^2)y'-2xy=(1+x^2)^2$</span>。</p>
+<p>先把 <span class="math-source">$y'$</span> 的系数化为 1，</p>
+<div class="math-source">$$
+y'-\dfrac{2x}{1+x^2}y=1+x^2.
+$$</div>
+
+<p>希望左边乘上 <span class="math-source">$\mu(x)$</span> 后恰好是 <span class="math-source">$(\mu y)'=\mu y'+\mu'y$</span>。比较 <span class="math-source">$y$</span> 的系数，需要</p>
+<div class="math-source">$$
+\dfrac{\mu'}{\mu}=-\dfrac{2x}{1+x^2},
+\qquad \mu=\mathrm{e}^{-\ln(1+x^2)}=\dfrac1{1+x^2}.
+$$</div>
+
+<p>两边同乘这个因子，右边正好变成 1，</p>
+<div class="math-source">$$
+\left(\dfrac{y}{1+x^2}\right)'=1,
+\qquad \dfrac{y}{1+x^2}=x+C,
+\qquad \boxed{y=(1+x^2)(x+C)}.
+$$</div>
+
+<p>对于 <span class="math-source">$y'+P(x)y=Q(x)$</span>，只要取 <span class="math-source">$\mu=\mathrm{e}^{\int P(x)\,\mathrm{d}x}$</span>，就有 <span class="math-source">$(\mu y)'=\mu Q$</span>。若已知 <span class="math-source">$y(x_0)=y_0$</span>，从 <span class="math-source">$x_0$</span> 积到 <span class="math-source">$x$</span> 可以直接得到</p>
+<div class="math-source">$$
+y(x)=\dfrac{\mu(x_0)y_0+\displaystyle\int_{x_0}^x\mu(s)Q(s)\,\mathrm{d}s}{\mu(x)}.
+$$</div>
+
+<p>这里积分变量为 <span class="math-source">$s$</span>，下限和上限分别表示 <span class="math-source">$s$</span> 从 <span class="math-source">$x_0$</span> 变到 <span class="math-source">$x$</span>。</p>
+<h3 id="常数变易法（Variation-of-Constants）"><a href="#常数变易法（Variation-of-Constants）" class="headerlink" title="常数变易法（Variation of Constants）"></a>常数变易法（Variation of Constants）</h3><p><strong>例　求 <span class="math-source">$y'+2y=x,\ y(0)=1$</span>。</strong></p>
+<p>先解 <span class="math-source">$y'+2y=0$</span> 得 <span class="math-source">$y=C\mathrm{e}^{-2x}$</span>。把常数 <span class="math-source">$C$</span> 换成函数 <span class="math-source">$u(x)$</span>，让它的导数产生右端所需的 <span class="math-source">$x$</span>。代入得</p>
+<div class="math-source">$$
+y'+2y=(u'-2u)\mathrm{e}^{-2x}+2u\mathrm{e}^{-2x}=u'\mathrm{e}^{-2x}=x.
+$$</div>
+
+<p>所以 <span class="math-source">$u'=x\mathrm{e}^{2x}$</span>。分部积分得 <span class="math-source">$u=\mathrm{e}^{2x}(x/2-1/4)+C$</span>，乘回 <span class="math-source">$\mathrm{e}^{-2x}$</span> 后，<span class="math-source">$y=x/2-1/4+C\mathrm{e}^{-2x}$</span>。由 <span class="math-source">$y(0)=1$</span> 得</p>
+<div class="math-source">$$
+\boxed{y=\dfrac x2-\dfrac14+\dfrac54\mathrm{e}^{-2x}}.
+$$</div>
+
+<p>若用积分因子，直接得到 <span class="math-source">$(\mathrm{e}^{2x}y)'=x\mathrm{e}^{2x}$</span>。这里 <span class="math-source">$\mathrm{e}^{2x}y$</span> 恰好就是刚才的 <span class="math-source">$u$</span>，两种做法得到同一个积分。</p>
+<h2 id="用变量代换把陌生方程化成已知类型"><a href="#用变量代换把陌生方程化成已知类型" class="headerlink" title="用变量代换把陌生方程化成已知类型"></a>用变量代换把陌生方程化成已知类型</h2><h3 id="比值型齐次方程（Homogeneous-First-Order-Equation）"><a href="#比值型齐次方程（Homogeneous-First-Order-Equation）" class="headerlink" title="比值型齐次方程（Homogeneous First-Order Equation）"></a>比值型齐次方程（Homogeneous First-Order Equation）</h3><p>这里的“齐次型”指右端能写成 <span class="math-source">$\varphi(y/x)$</span>，因此考虑比值代换。线性方程中说的“齐次”指把未知函数及其导数各项移到左边后，右端恒为零。例如 <span class="math-source">$y'+2y=0$</span> 是齐次线性方程，但 <span class="math-source">$-2y$</span> 不能只用 <span class="math-source">$y/x$</span> 表示。判断这两类方程时要看不同的条件。</p>
+<p><strong>例</strong>　<span class="math-source">$y'=\dfrac{x}{y}+\dfrac yx,\quad y(1)=2$</span>。</p>
+<p>两项互为倒数。令 <span class="math-source">$u=y/x$</span>，则 <span class="math-source">$y=xu$</span>，乘积求导给出 <span class="math-source">$y'=u+xu'$</span>。代入后，</p>
+<div class="math-source">$$
+u+xu'=\dfrac1u+u,\qquad u\,\mathrm{d}u=\dfrac{\mathrm{d}x}{x}.
+$$</div>
+
+<p>由 <span class="math-source">$u(1)=2$</span> 得 <span class="math-source">$u^2=2\ln x+4$</span>。初值为正，所以取正根，</p>
+<div class="math-source">$$
+\boxed{y=x\sqrt{4+2\ln x}},\qquad x&gt;\mathrm{e}^{-2}.
+$$</div>
+
+<p>端点不能取等号，因为原式有 <span class="math-source">$x/y$</span>。一般遇到 <span class="math-source">$y'=\varphi(y/x)$</span>，代换后得到 <span class="math-source">$xu'=\varphi(u)-u$</span>。若要除以 <span class="math-source">$\varphi(u)-u$</span>，先检查它的零点所对应的直线解 <span class="math-source">$y=ux$</span>。</p>
+<h3 id="线性组合代换"><a href="#线性组合代换" class="headerlink" title="线性组合代换"></a>线性组合代换</h3><p><strong>例</strong>　<span class="math-source">$y'=(x+y)^2$</span>。</p>
+<p>令 <span class="math-source">$u=x+y$</span>，则 <span class="math-source">$u'=1+y'=1+u^2$</span>。于是</p>
+<div class="math-source">$$
+\int\dfrac{\mathrm{d}u}{1+u^2}=\int\mathrm{d}x,
+\qquad \arctan u=x+C,
+\qquad \boxed{y=\tan(x+C)-x}.
+$$</div>
+
+<p>同理，<span class="math-source">$y'=\varphi(ax+by+c)$</span> 可令 <span class="math-source">$u=ax+by+c$</span>，得到 <span class="math-source">$u'=a+b\varphi(u)$</span>。若 <span class="math-source">$b\ne0$</span>，解出 <span class="math-source">$u$</span> 后再用 <span class="math-source">$y=(u-ax-c)/b$</span> 还原。</p>
+<h3 id="Bernoulli-方程"><a href="#Bernoulli-方程" class="headerlink" title="Bernoulli 方程"></a>Bernoulli 方程</h3><p><strong>例</strong>　<span class="math-source">$y'-x^2y^2=y$</span>。</p>
+<p>移项得 <span class="math-source">$y'-y=x^2y^2$</span>。先保留 <span class="math-source">$y=0$</span>。其余情形除以 <span class="math-source">$y^2$</span>，</p>
+<div class="math-source">$$
+\dfrac{y'}{y^2}-\dfrac1y=x^2.
+$$</div>
+
+<p>这里 <span class="math-source">$\left(\dfrac1y\right)'=-\dfrac{y'}{y^2}$</span>，所以令 <span class="math-source">$u=1/y$</span>，得到 <span class="math-source">$u'+u=-x^2$</span>。乘 <span class="math-source">$\mathrm{e}^x$</span> 后，</p>
+<div class="math-source">$$
+(\mathrm{e}^xu)'=-x^2\mathrm{e}^x,\qquad
+\mathrm{e}^xu=-\mathrm{e}^x(x^2-2x+2)+C.
+$$</div>
+
+<p>最后一步对 <span class="math-source">$x^2\mathrm{e}^x$</span> 分部积分两次。还原得</p>
+<div class="math-source">$$
+\boxed{y=\dfrac1{C\mathrm{e}^{-x}-x^2+2x-2}}\quad\text{或}\quad y=0.
+$$</div>
+
+<p>一般形式 <span class="math-source">$y'+Py=Qy^n$</span> 中，<span class="math-source">$n\ne0,1$</span>。除以 <span class="math-source">$y^n$</span> 后，<span class="math-source">$y^{-n}y'$</span> 正好与 <span class="math-source">$y^{1-n}$</span> 的导数相差常数倍。令 <span class="math-source">$u=y^{1-n}$</span> 即得 <span class="math-source">$u'+(1-n)Pu=(1-n)Q$</span>。</p>
+<p>当 <span class="math-source">$n=0$</span> 时原式已是一阶线性方程，<span class="math-source">$n=1$</span> 时移项得 <span class="math-source">$y'+(P-Q)y=0$</span>。其余情形只在 <span class="math-source">$y\ne0$</span> 且相关实数幂有定义的区间做上述代换。若 <span class="math-source">$n&gt;0$</span>，需检查零解。若 <span class="math-source">$n&lt;0$</span>，原式在 <span class="math-source">$y=0$</span> 处无定义。遇到分数次幂，还要按原式和初值确定反解时允许的分支。</p>
+<h3 id="交换自变量与因变量"><a href="#交换自变量与因变量" class="headerlink" title="交换自变量与因变量"></a>交换自变量与因变量</h3><p><strong>例</strong>　<span class="math-source">$y'=\dfrac1{\mathrm{e}^y+x}$</span>。</p>
+<p>在原式有定义的地方 <span class="math-source">$y'\ne0$</span>，可局部把 <span class="math-source">$x$</span> 看成 <span class="math-source">$y$</span> 的函数，</p>
+<div class="math-source">$$
+\dfrac{\mathrm{d}x}{\mathrm{d}y}-x=\mathrm{e}^y.
+$$</div>
+
+<p>这是关于 <span class="math-source">$x(y)$</span> 的一阶线性方程。乘 <span class="math-source">$\mathrm{e}^{-y}$</span>，得 <span class="math-source">$\dfrac{\mathrm{d}}{\mathrm{d}y}(x\mathrm{e}^{-y})=1$</span>，故 <span class="math-source">$x\mathrm{e}^{-y}=y+C$</span>。保留这个隐式解即可。</p>
+<h3 id="分子、分母都是一次式"><a href="#分子、分母都是一次式" class="headerlink" title="分子、分母都是一次式"></a>分子、分母都是一次式</h3><p><strong>例　求 <span class="math-source">$y'=\dfrac{x+y+4}{x-y-6}$</span>。</strong></p>
+<p>先令分子和分母同时为零，得到两直线交点 <span class="math-source">$(1,-5)$</span>。平移原点，取 <span class="math-source">$X=x-1,\ Y=y+5$</span>，则 <span class="math-source">$\dfrac{\mathrm{d}Y}{\mathrm{d}X}=\dfrac{X+Y}{X-Y}$</span>。令 <span class="math-source">$u=Y/X$</span>，</p>
+<div class="math-source">$$
+u+X\dfrac{\mathrm{d}u}{\mathrm{d}X}=\dfrac{1+u}{1-u},
+\qquad \dfrac{1-u}{1+u^2}\,\mathrm{d}u=\dfrac{\mathrm{d}X}{X}.
+$$</div>
+
+<p>积分得 <span class="math-source">$\arctan u-\dfrac12\ln(1+u^2)=\ln|X|+C$</span>。将 <span class="math-source">$u=Y/X$</span> 代回对数项，</p>
+<div class="math-source">$$
+\ln(1+u^2)=\ln\dfrac{X^2+Y^2}{X^2}
+=\ln(X^2+Y^2)-2\ln|X|.
+$$</div>
+
+<p>乘以 <span class="math-source">$-\dfrac12$</span> 后产生的 <span class="math-source">$+\ln|X|$</span> 与右边的同一项抵消。换回原变量得</p>
+<div class="math-source">$$
+\arctan\dfrac{y+5}{x-1}-\dfrac12\ln\big[(x-1)^2+(y+5)^2\big]=C.
+$$</div>
+
+<p>上式在 <span class="math-source">$x\ne1$</span>、原分母非零的局部区间使用，跨越 <span class="math-source">$X=0$</span> 时需连续选取角度。若两直线平行，先找共同的线性组合。例如 <span class="math-source">$y'=(1+x-y)/(x-y)$</span>，令 <span class="math-source">$u=x-y$</span> 则 <span class="math-source">$u'=-1/u$</span>，故 <span class="math-source">$(x-y)^2=C-2x$</span>，仍须 <span class="math-source">$x\ne y$</span>。</p>
+<h2 id="高阶方程的降阶法（Reduction-of-Order）"><a href="#高阶方程的降阶法（Reduction-of-Order）" class="headerlink" title="高阶方程的降阶法（Reduction of Order）"></a>高阶方程的降阶法（Reduction of Order）</h2><h3 id="只给出最高阶导数，连续积分"><a href="#只给出最高阶导数，连续积分" class="headerlink" title="只给出最高阶导数，连续积分"></a>只给出最高阶导数，连续积分</h3><p><strong>例</strong>　<span class="math-source">$y''=\dfrac1{1+x^2}$</span>。第一次积分得 <span class="math-source">$y'=\arctan x+C_1$</span>，第二次积分时对 <span class="math-source">$\arctan x$</span> 分部积分，</p>
+<div class="math-source">$$
+\begin{aligned}
+y&amp;=x\arctan x-\int\dfrac{x}{1+x^2}\,\mathrm{d}x+C_1x+C_2\\
+&amp;=x\arctan x-\dfrac12\ln(1+x^2)+C_1x+C_2.
+\end{aligned}
+$$</div>
+
+<p>第一个积分常数再次积分后变成了 <span class="math-source">$C_1x$</span>。</p>
+<h3 id="缺少-，令"><a href="#缺少-，令" class="headerlink" title="缺少 ，令 "></a>缺少 <span class="math-source">$y$</span>，令 <span class="math-source">$p(x)=y'$</span></h3><p><strong>例</strong>　<span class="math-source">$y''+2x(y')^2=0,\quad y(0)=1,\ y'(0)=0$</span>。</p>
+<p>令 <span class="math-source">$p=y'$</span>，得到 <span class="math-source">$p'=-2xp^2,\ p(0)=0$</span>。如果直接除以 <span class="math-source">$p^2$</span>，会得到 <span class="math-source">$1/p=x^2+C$</span>，这个分支无法满足 <span class="math-source">$p(0)=0$</span>。回看除法前的方程，<span class="math-source">$p\equiv0$</span> 正好满足初值，且右端对 <span class="math-source">$p$</span> 连续可微，初值解唯一。故 <span class="math-source">$y'=0$</span>，由 <span class="math-source">$y(0)=1$</span> 得 <span class="math-source">$\boxed{y=1}$</span>。</p>
+<p><strong>例　求 <span class="math-source">$y''=1+(y')^2$</span>。</strong> 令 <span class="math-source">$p=y'$</span>，则 <span class="math-source">$\mathrm{d}p/(1+p^2)=\mathrm{d}x$</span>，所以 <span class="math-source">$p=\tan(x+C_1)$</span>。再积一次，得 <span class="math-source">$y=-\ln|\cos(x+C_1)|+C_2$</span>，取余弦不为零的区间。</p>
+<h3 id="缺少-，令-1"><a href="#缺少-，令-1" class="headerlink" title="缺少 ，令 "></a>缺少 <span class="math-source">$x$</span>，令 <span class="math-source">$p(y)=y'$</span></h3><p>当方程含 <span class="math-source">$y,y',y''$</span> 而不显含 <span class="math-source">$x$</span> 时，在 <span class="math-source">$y$</span> 可局部反解的区间内，链式法则给出</p>
+<div class="math-source">$$
+y''=\dfrac{\mathrm{d}p}{\mathrm{d}x}
+=\dfrac{\mathrm{d}p}{\mathrm{d}y}\dfrac{\mathrm{d}y}{\mathrm{d}x}
+=p\dfrac{\mathrm{d}p}{\mathrm{d}y}.
+$$</div>
+
+<p><strong>例</strong>　<span class="math-source">$yy''=(y')^2,\ y&gt;0$</span>。代入得 <span class="math-source">$yp\dfrac{\mathrm{d}p}{\mathrm{d}y}=p^2$</span>。若 <span class="math-source">$p\ne0$</span>，则 <span class="math-source">$\mathrm{d}p/p=\mathrm{d}y/y$</span>，所以 <span class="math-source">$p=C_1y$</span>。再解 <span class="math-source">$y'=C_1y$</span> 得 <span class="math-source">$y=C_2\mathrm{e}^{C_1x}$</span>，其中 <span class="math-source">$C_2&gt;0$</span>。取 <span class="math-source">$C_1=0$</span> 也包含了刚才除掉的常值解。</p>
+<h2 id="高阶线性微分方程解的结构"><a href="#高阶线性微分方程解的结构" class="headerlink" title="高阶线性微分方程解的结构"></a>高阶线性微分方程解的结构</h2><h3 id="线性叠加与基本解组"><a href="#线性叠加与基本解组" class="headerlink" title="线性叠加与基本解组"></a>线性叠加与基本解组</h3><p>把线性方程的左端记为 <span class="math-source">$L[y]$</span>。因为求导与乘常数、加法可以交换，</p>
+<div class="math-source">$$
+L[C_1y_1+C_2y_2]=C_1L[y_1]+C_2L[y_2].
+$$</div>
+
+<p>若右边两项均为零，任意线性组合仍是齐次解。若只有 <span class="math-source">$C_1=C_2=0$</span> 才能使组合在整个区间恒为零，称两个函数<strong>线性无关（linearly independent）</strong>。</p>
+<p>为什么二阶需要两个独立的解？在最高阶系数不为零、化为标准形式后各系数连续的区间内，给定 <span class="math-source">$y(x_0),y'(x_0)$</span> 就唯一确定一个解。分别取初值 <span class="math-source">$(1,0)$</span> 和 <span class="math-source">$(0,1)$</span> 得到 <span class="math-source">$y_1,y_2$</span>。任意初值 <span class="math-source">$(a,b)$</span> 都对应 <span class="math-source">$ay_1+by_2$</span>。推广到 <span class="math-source">$n$</span> 阶，用前 <span class="math-source">$n$</span> 个初值 <span class="math-source">$y,y',\ldots,y^{(n-1)}$</span> 可同样构造 <span class="math-source">$n$</span> 个独立解，称为一组<strong>基本解组（fundamental set of solutions）</strong>。</p>
+<h3 id="朗斯基行列式（Wronskian）"><a href="#朗斯基行列式（Wronskian）" class="headerlink" title="朗斯基行列式（Wronskian）"></a>朗斯基行列式（Wronskian）</h3><p>二阶齐次线性方程在标准形式系数连续的区间上需要两个线性无关的解。把 <span class="math-source">$y=C_1y_1+C_2y_2$</span> 和它的导数代入初值，求 <span class="math-source">$C_1,C_2$</span> 时的系数行列式就是</p>
+<div class="math-source">$$
+W(x)=y_1(x)y_2'(x)-y_1'(x)y_2(x).
+$$</div>
+
+<p>方程 <span class="math-source">$y''-5y'+6y=0$</span> 的两个解 <span class="math-source">$\mathrm{e}^{2x},\mathrm{e}^{3x}$</span> 给出 <span class="math-source">$W(x)=(3-2)\mathrm{e}^{5x}=\mathrm{e}^{5x}$</span>。取 <span class="math-source">$x=0$</span> 只是计算方便。只要某一点非零，就足以证明线性无关。若误选 <span class="math-source">$\mathrm{e}^{2x},2\mathrm{e}^{2x}$</span>，则 <span class="math-source">$W\equiv0$</span>，两个常数只能合成一个。</p>
+<p><strong>判别条件</strong>　若 <span class="math-source">$y_1,y_2$</span> 是同一个二阶齐次线性方程在同一区间上的解，且标准形式的系数连续，那么 <span class="math-source">$W$</span> 要么处处非零，要么恒为零。</p>
+<p>事实上，若某点 <span class="math-source">$W(x_0)=0$</span>，则方程组</p>
+<div class="math-source">$$
+\begin{cases}
+C_1y_1(x_0)+C_2y_2(x_0)=0,\\
+C_1y_1'(x_0)+C_2y_2'(x_0)=0
+\end{cases}
+$$</div>
+
+<p>有不全为零的常数解。组合 <span class="math-source">$C_1y_1+C_2y_2$</span> 满足齐次方程，初值和一阶导数初值都是零。由唯一性，它在整个区间恒为零，所以两解线性相关。反过来，若线性相关，把恒等式求导就知道任一点的两列都相关，故 <span class="math-source">$W\equiv0$</span>。对任意两个可导函数，下面的例子说明不能省去上述条件。</p>
+<p><strong>例</strong>　令 <span class="math-source">$y_1$</span> 在 <span class="math-source">$x&gt;0$</span> 时为 <span class="math-source">$x^2$</span>，其余为零，<span class="math-source">$y_2$</span> 在 <span class="math-source">$x&lt;0$</span> 时为 <span class="math-source">$x^2$</span>，其余为零。任一点至少一列为零，故 <span class="math-source">$W\equiv0$</span>。但令 <span class="math-source">$C_1y_1+C_2y_2\equiv0$</span>，分别取 <span class="math-source">$x=1,-1$</span> 就得到 <span class="math-source">$C_1=C_2=0$</span>。两函数线性无关。它们在零点没有二阶导数，不能套用同一个二阶齐次线性方程解的判别定理。</p>
+<h3 id="非齐次通解与叠加原理"><a href="#非齐次通解与叠加原理" class="headerlink" title="非齐次通解与叠加原理"></a>非齐次通解与叠加原理</h3><p>把左端记为 <span class="math-source">$L[y]$</span>。若 <span class="math-source">$L[y_p]=f(x)$</span>，则任意解 <span class="math-source">$y$</span> 都满足 <span class="math-source">$L[y-y_p]=0$</span>，因此</p>
+<div class="math-source">$$
+\boxed{y=y_h+y_p}.
+$$</div>
+
+<span class="math-source">$y_h$</span> 是对应齐次方程的通解，含任意常数。<span class="math-source">$y_p$</span> 只要找一个，里面的待定系数由原方程决定。若有初值，应在两部分相加后代入。
+
+<p>若 <span class="math-source">$L[y_1]=f_1$</span>，<span class="math-source">$L[y_2]=f_2$</span>，则 <span class="math-source">$L[y_1+y_2]=f_1+f_2$</span>。例如 <span class="math-source">$y''+y=x+\cos x$</span> 可以分别为 <span class="math-source">$x$</span> 和 <span class="math-source">$\cos x$</span> 各找一个特解，相加后只需补一次齐次通解。</p>
+<h2 id="常系数齐次线性微分方程"><a href="#常系数齐次线性微分方程" class="headerlink" title="常系数齐次线性微分方程"></a>常系数齐次线性微分方程</h2><h3 id="特征方程（Characteristic-Equation）"><a href="#特征方程（Characteristic-Equation）" class="headerlink" title="特征方程（Characteristic Equation）"></a>特征方程（Characteristic Equation）</h3><p><strong>例</strong>　<span class="math-source">$y''-5y'+6y=0$</span>。</p>
+<p>求导后仍为自身常数倍的函数是指数函数。令 <span class="math-source">$y=\mathrm{e}^{\lambda x}$</span>，代入得</p>
+<div class="math-source">$$
+(\lambda^2-5\lambda+6)\mathrm{e}^{\lambda x}=0.
+$$</div>
+
+<p>指数因子不为零，因此解 <span class="math-source">$(\lambda-2)(\lambda-3)=0$</span>，得到 <span class="math-source">$y=C_1\mathrm{e}^{2x}+C_2\mathrm{e}^{3x}$</span>。</p>
+<p>一般将 <span class="math-source">$y^{(j)}$</span> 换成 <span class="math-source">$\lambda^j$</span>，<span class="math-source">$y$</span> 换成 1，得到特征多项式 <span class="math-source">$P(\lambda)$</span>。每个根对通解的贡献如下。</p>
+<p>若根 <span class="math-source">$r$</span> 重复 <span class="math-source">$k$</span> 次，可把相应的微分运算写成连续做 <span class="math-source">$k$</span> 次“求导再减去 <span class="math-source">$r$</span> 倍自身”。对 <span class="math-source">$y=\mathrm{e}^{rx}u$</span> 做一次，得到 <span class="math-source">$y'-ry=\mathrm{e}^{rx}u'$</span>。做 <span class="math-source">$k$</span> 次就得到 <span class="math-source">$\mathrm{e}^{rx}u^{(k)}$</span>。因此取任意至多 <span class="math-source">$k-1$</span> 次的多项式 <span class="math-source">$u$</span> 都能使这一部分为零。对共轭复根，分别取复指数解的实部和虚部即可。</p>
+<table>
+<thead>
+<tr>
+<th>根的类型</th>
+<th>对应的解</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单实根 <span class="math-source">$r$</span></td>
+<td><span class="math-source">$C\mathrm{e}^{rx}$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$k$</span> 重实根 <span class="math-source">$r$</span></td>
+<td><span class="math-source">$(C_0+C_1x+\cdots+C_{k-1}x^{k-1})\mathrm{e}^{rx}$</span></td>
+</tr>
+<tr>
+<td>一对单复根 <span class="math-source">$\alpha\pm\beta\mathrm{i}$</span></td>
+<td><span class="math-source">$\mathrm{e}^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$</span></td>
+</tr>
+<tr>
+<td>一对各为 <span class="math-source">$k$</span> 重的共轭复根</td>
+<td>将上一行的两个常数各换成独立的至多 <span class="math-source">$k-1$</span> 次多项式</td>
+</tr>
+</tbody></table>
+<p><strong>例</strong>　<span class="math-source">$x''-6x'+9x=0$</span>。特征方程为 <span class="math-source">$(\lambda-3)^2=0$</span>。为找第二个解，令 <span class="math-source">$x=u\mathrm{e}^{3t}$</span>。左端化为</p>
+<div class="math-source">$$
+\mathrm{e}^{3t}[u''+6u'+9u-6(u'+3u)+9u]=\mathrm{e}^{3t}u''.
+$$</div>
+
+<p>所以 <span class="math-source">$u''=0$</span>，得到 <span class="math-source">$x=(C_1+C_2t)\mathrm{e}^{3t}$</span>。这就是二重根多出 <span class="math-source">$t\mathrm{e}^{3t}$</span> 的原因。</p>
+<p><strong>例</strong>　<span class="math-source">$y''+4y'+29y=0,\ y(0)=0,\ y'(0)=15$</span>。</p>
+<p>由 <span class="math-source">$(\lambda+2)^2+25=0$</span> 得 <span class="math-source">$\lambda=-2\pm5\mathrm{i}$</span>，所以 <span class="math-source">$y=\mathrm{e}^{-2x}(C_1\cos5x+C_2\sin5x)$</span>。先代 <span class="math-source">$y(0)=0$</span> 得 <span class="math-source">$C_1=0$</span>，再求导，</p>
+<div class="math-source">$$
+y'=C_2\mathrm{e}^{-2x}(5\cos5x-2\sin5x).
+$$</div>
+
+<p>于是 <span class="math-source">$5C_2=15$</span>，故 <span class="math-source">$\boxed{y=3\mathrm{e}^{-2x}\sin5x}$</span>。</p>
+<h3 id="重根和复根的来源"><a href="#重根和复根的来源" class="headerlink" title="重根和复根的来源"></a>重根和复根的来源</h3><p>若 <span class="math-source">$\lambda=\alpha+\beta\mathrm{i}$</span> 是实系数方程的根，<span class="math-source">$\mathrm{e}^{\lambda x}=\mathrm{e}^{\alpha x}(\cos\beta x+\mathrm{i}\sin\beta x)$</span>。对这个复函数求导时实部和虚部分开求导，所以它们各自满足原来的齐次方程。</p>
+<p><strong>例　求 <span class="math-source">$y^{(4)}+2y''+y=0$</span>。</strong> 特征多项式 <span class="math-source">$(\lambda^2+1)^2$</span> 给出各为二重的 <span class="math-source">$\pm\mathrm{i}$</span>。因此</p>
+<div class="math-source">$$
+y=(C_1+C_2x)\cos x+(C_3+C_4x)\sin x.
+$$</div>
+
+<p>可直接检查 <span class="math-source">$x\cos x$</span>。做一次“二阶导数加自身”得到 <span class="math-source">$-2\sin x$</span>，再做一次得到零。展开这两次运算正好是 <span class="math-source">$y^{(4)}+2y''+y$</span>。</p>
+<h3 id="从解反推方程"><a href="#从解反推方程" class="headerlink" title="从解反推方程"></a>从解反推方程</h3><p><strong>例</strong>　已知三个解 <span class="math-source">$\mathrm{e}^{-x},2x\mathrm{e}^{-x},3\mathrm{e}^x$</span>，求三阶常系数齐次线性方程。</p>
+<p>常数倍不改变特征根。<span class="math-source">$\mathrm{e}^{-x}$</span> 和 <span class="math-source">$x\mathrm{e}^{-x}$</span> 对应二重根 <span class="math-source">$-1$</span>，<span class="math-source">$\mathrm{e}^x$</span> 对应根 1。因此</p>
+<div class="math-source">$$
+P(\lambda)=(\lambda+1)^2(\lambda-1)=\lambda^3+\lambda^2-\lambda-1,
+\qquad \boxed{y'''+y''-y'-y=0}.
+$$</div>
+
+<h2 id="非齐次方程与待定系数法（Method-of-Undetermined-Coefficients）"><a href="#非齐次方程与待定系数法（Method-of-Undetermined-Coefficients）" class="headerlink" title="非齐次方程与待定系数法（Method of Undetermined Coefficients）"></a>非齐次方程与待定系数法（Method of Undetermined Coefficients）</h2><h3 id="先看常数和多项式"><a href="#先看常数和多项式" class="headerlink" title="先看常数和多项式"></a>先看常数和多项式</h3><p><strong>例　求 <span class="math-source">$y''-3y'+2y=x$</span>。</strong> 若右端为常数 1，取常数特解 <span class="math-source">$A$</span> 就有 <span class="math-source">$2A=1$</span>。换成 <span class="math-source">$x$</span> 后只试 <span class="math-source">$Ax$</span> 会得到 <span class="math-source">$2Ax-3A$</span>，还多出一个常数项。补上 <span class="math-source">$B$</span>，设 <span class="math-source">$y_p=Ax+B$</span>，</p>
+<div class="math-source">$$
+2Ax+2B-3A=x,\qquad 2A=1,\quad 2B-3A=0.
+$$</div>
+
+<p>所以 <span class="math-source">$A=1/2,\ B=3/4$</span>。由特征根 <span class="math-source">$1,2$</span> 得 <span class="math-source">$y=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}+\dfrac x2+\dfrac34$</span>。</p>
+<h3 id="同一个左端，右端换一个指数会怎样"><a href="#同一个左端，右端换一个指数会怎样" class="headerlink" title="同一个左端，右端换一个指数会怎样"></a>同一个左端，右端换一个指数会怎样</h3><p><strong>例　比较 <span class="math-source">$y''-3y'+2y=\mathrm{e}^{3x}$</span> 和 <span class="math-source">$y''-3y'+2y=\mathrm{e}^{2x}$</span>。</strong></p>
+<p>第一式取 <span class="math-source">$y_p=A\mathrm{e}^{3x}$</span>，左边为 <span class="math-source">$(9-9+2)A\mathrm{e}^{3x}$</span>，所以 <span class="math-source">$A=1/2$</span>。第二式若试 <span class="math-source">$A\mathrm{e}^{2x}$</span>，则 <span class="math-source">$4-6+2=0$</span>，左边恒为零。因为 <span class="math-source">$\mathrm{e}^{2x}$</span> 已是齐次解，需要利用乘积求导多产生一项。试 <span class="math-source">$y_p=Ax\mathrm{e}^{2x}$</span>，则</p>
+<div class="math-source">$$
+y_p'=A(1+2x)\mathrm{e}^{2x},\qquad
+y_p''=A(4+4x)\mathrm{e}^{2x}.
+$$</div>
+
+<p>代回得 <span class="math-source">$A[(4+4x)-3(1+2x)+2x]\mathrm{e}^{2x}=A\mathrm{e}^{2x}$</span>，故 <span class="math-source">$A=1$</span>。两式的通解依次为</p>
+<div class="math-source">$$
+C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}+\dfrac12\mathrm{e}^{3x},
+\qquad C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}+x\mathrm{e}^{2x}.
+$$</div>
+
+<p>若多写一个 <span class="math-source">$B\mathrm{e}^{2x}$</span>，它会与 <span class="math-source">$C_2\mathrm{e}^{2x}$</span> 合并，因而无需再设这个常数。</p>
+<h3 id="多项式次数和特征根重数分别决定什么"><a href="#多项式次数和特征根重数分别决定什么" class="headerlink" title="多项式次数和特征根重数分别决定什么"></a>多项式次数和特征根重数分别决定什么</h3><p><strong>例</strong>　<span class="math-source">$x''-6x'+9x=(2t+1)\mathrm{e}^{3t}$</span>。</p>
+<p>右端 <span class="math-source">$2t+1$</span> 是一次多项式，先写 <span class="math-source">$(At+B)\mathrm{e}^{3t}$</span>。但第七节已求出，这恰好是齐次通解的形式，代入恒得零。若只乘一次 <span class="math-source">$t$</span>，令 <span class="math-source">$u=At^2+Bt$</span>，左端仍只有 <span class="math-source">$\mathrm{e}^{3t}u''=2A\mathrm{e}^{3t}$</span>，产生不了一次项。于是再乘一个 <span class="math-source">$t$</span>，</p>
+<div class="math-source">$$
+x_p=t^2(At+B)\mathrm{e}^{3t},\quad u=At^3+Bt^2,\quad u''=6At+2B.
+$$</div>
+
+<p>比较 <span class="math-source">$6At+2B=2t+1$</span>，得 <span class="math-source">$A=\dfrac13,\ B=\dfrac12$</span>。故</p>
+<div class="math-source">$$
+x=(C_1+C_2t)\mathrm{e}^{3t}+t^2\left(\dfrac t3+\dfrac12\right)\mathrm{e}^{3t}.
+$$</div>
+
+<p><strong>一般情形</strong>　对于 <span class="math-source">$y''+ay'+by=Q_m(x)\mathrm{e}^{\mu x}$</span>，记 <span class="math-source">$P(\lambda)=\lambda^2+a\lambda+b$</span>。令 <span class="math-source">$y_p=\mathrm{e}^{\mu x}z$</span>，由乘积法则，</p>
+<div class="math-source">$$
+y_p'=\mathrm{e}^{\mu x}(z'+\mu z),\qquad
+y_p''=\mathrm{e}^{\mu x}(z''+2\mu z'+\mu^2z).
+$$</div>
+
+<p>代回约去指数因子，得到</p>
+<div class="math-source">$$
+z''+(2\mu+a)z'+P(\mu)z=Q_m(x).
+$$</div>
+
+<p>若 <span class="math-source">$P(\mu)\ne0$</span>，最高次项来自 <span class="math-source">$z$</span>。若 <span class="math-source">$\mu$</span> 是单根，最高次项来自 <span class="math-source">$z'$</span>。若是二重根，只剩 <span class="math-source">$z''$</span>。因此分别要把多项式次数提高 0、1、2 次。统一写成</p>
+<div class="math-source">$$
+\boxed{y_p=x^kR_m(x)\mathrm{e}^{\mu x}},\qquad R_m(x)=A_mx^m+\cdots+A_0.
+$$</div>
+
+<ul>
+<li><span class="math-source">$Q_m$</span> 是题目给出的多项式，<span class="math-source">$R_m$</span> 是自己设的同次多项式，缺项也先写全。</li>
+<li><span class="math-source">$\mu$</span> 从右端指数读取。把它代进左端的特征方程 <span class="math-source">$P(\lambda)=0$</span>，由重数得到 <span class="math-source">$k$</span>。不是根时 <span class="math-source">$k=0$</span>。</li>
+<li>右端只有多项式时，视作乘了 <span class="math-source">$\mathrm{e}^{0x}$</span>。额外乘 <span class="math-source">$x^k$</span> 后省去的低次项已在齐次通解中。</li>
+</ul>
+<p><strong>怎样判断重数</strong>　先看能否直接分解 <span class="math-source">$P(\lambda)$</span>。例如 <span class="math-source">$(\lambda-3)^2$</span> 中的 3 是二重根。不易分解时，用下表判断。这里的 <span class="math-source">$P'$</span> 是对 <span class="math-source">$\lambda$</span> 求导，所以二次多项式中 <span class="math-source">$P'(\mu)=2\mu+a$</span>。</p>
+<table>
+<thead>
+<tr>
+<th>代入后的结果</th>
+<th><span class="math-source">$\mu$</span> 的重数 <span class="math-source">$k$</span></th>
+<th>特解额外乘的因子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-source">$P(\mu)\ne0$</span></td>
+<td>0</td>
+<td><span class="math-source">$1$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$P(\mu)=0,\ P'(\mu)\ne0$</span></td>
+<td>1</td>
+<td><span class="math-source">$x$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$P(\mu)=P'(\mu)=0,\ P''(\mu)\ne0$</span></td>
+<td>2</td>
+<td><span class="math-source">$x^2$</span></td>
+</tr>
+</tbody></table>
+<p><strong>推广到高阶</strong>　记 <span class="math-source">$D$</span> 为求导，即 <span class="math-source">$Dz=z'$</span>，<span class="math-source">$D^2z=z''$</span>。例如 <span class="math-source">$P(\lambda)=\lambda^2+a\lambda+b$</span> 时，<span class="math-source">$P(D)y=y''+ay'+by$</span>。由乘积求导，</p>
+<div class="math-source">$$
+D(\mathrm{e}^{\mu x}z)=\mathrm{e}^{\mu x}(D+\mu)z.
+$$</div>
+
+<p>反复使用这一式，便有 <span class="math-source">$P(D)(\mathrm{e}^{\mu x}z)=\mathrm{e}^{\mu x}P(D+\mu)z$</span>。若 <span class="math-source">$P(\lambda)=(\lambda-\mu)^kH(\lambda)$</span> 且 <span class="math-source">$H(\mu)\ne0$</span>，则</p>
+<div class="math-source">$$
+P(D+\mu)z=H(D+\mu)z^{(k)}.
+$$</div>
+
+<p>右边展开后，最低阶导数是 <span class="math-source">$H(\mu)z^{(k)}$</span>，更高阶导数会使多项式次数更低。因此要产生 <span class="math-source">$m$</span> 次多项式，<span class="math-source">$z$</span> 就得有 <span class="math-source">$m+k$</span> 次。低于 <span class="math-source">$k$</span> 次的项求 <span class="math-source">$k$</span> 次导后消失，可以省去，于是 <span class="math-source">$z=x^kR_m(x)$</span>。这也解释了为什么三重根需要乘 <span class="math-source">$x^3$</span>。</p>
+<p><strong>例</strong>　<span class="math-source">$y'''+3y''+3y'+y=\mathrm{e}^{-x}(x-5)$</span>。</p>
+<p>特征多项式为 <span class="math-source">$(\lambda+1)^3$</span>。令 <span class="math-source">$y=\mathrm{e}^{-x}z$</span>，由 <span class="math-source">$y'+y=\mathrm{e}^{-x}z'$</span>，连续做三次“求导再加自身”，左端化为 <span class="math-source">$\mathrm{e}^{-x}z'''$</span>。所以 <span class="math-source">$z'''=x-5$</span>。逐次积分得</p>
+<div class="math-source">$$
+z''=\dfrac{x^2}2-5x+C_1,\quad
+z'=\dfrac{x^3}6-\dfrac52x^2+C_1x+C_2,
+$$</div>
+
+<div class="math-source">$$
+\boxed{y=\mathrm{e}^{-x}\left(\dfrac{x^4}{24}-\dfrac56x^3+\dfrac{C_1}2x^2+C_2x+C_3\right)}.
+$$</div>
+
+<p>这里特解恰好带有 <span class="math-source">$x^3$</span>，对应三重根 <span class="math-source">$-1$</span>。</p>
+<h3 id="正弦、余弦与共振（Resonance）"><a href="#正弦、余弦与共振（Resonance）" class="headerlink" title="正弦、余弦与共振（Resonance）"></a>正弦、余弦与共振（Resonance）</h3><p><strong>例　先求 <span class="math-source">$x''+3x=\sin 2t$</span>。</strong></p>
+<p>由于 <span class="math-source">$(\sin 2t)''=-4\sin 2t$</span>，左端又没有一阶导数，先试 <span class="math-source">$x_p=A\sin 2t$</span>。代入得 <span class="math-source">$(-4+3)A\sin 2t=\sin 2t$</span>，所以 <span class="math-source">$A=-1$</span>。齐次方程的特征根为 <span class="math-source">$\pm\sqrt3\,\mathrm{i}$</span>，故</p>
+<div class="math-source">$$
+x=C_1\cos(\sqrt3\,t)+C_2\sin(\sqrt3\,t)-\sin 2t.
+$$</div>
+
+<p><strong>例　把 3 换成 4，求 <span class="math-source">$x''+4x=\sin 2t$</span>。</strong></p>
+<p>再试 <span class="math-source">$A\sin 2t$</span>，左边恒为零。补上 <span class="math-source">$B\cos 2t$</span> 也无效，因为这两项都是齐次解。设 <span class="math-source">$v$</span> 是任意齐次解。乘一个 <span class="math-source">$t$</span> 再求导，可得</p>
+<div class="math-source">$$
+(tv)'=v+tv',\qquad (tv)''=2v'+tv'',
+\qquad (tv)''+4tv=2v'+t(v''+4v)=2v'.
+$$</div>
+
+<p>现在只需让 <span class="math-source">$2v'=\sin 2t$</span>。由于 <span class="math-source">$(\cos 2t)'=-2\sin 2t$</span>，取 <span class="math-source">$v=-\dfrac14\cos 2t$</span>，得到</p>
+<div class="math-source">$$
+\boxed{x=C_1\cos 2t+C_2\sin 2t-\dfrac t4\cos 2t}.
+$$</div>
+
+<p>外力频率和系统固有频率相同时，特解中的振幅随时间增大，这种现象叫共振。</p>
+<p><strong>例</strong>　求 <span class="math-source">$y''+y=x+\cos x$</span>。</p>
+<p>齐次通解为 <span class="math-source">$C_1\cos x+C_2\sin x$</span>。利用线性性，右端两项分开处理。对 <span class="math-source">$x$</span>，直接取 <span class="math-source">$y_{p1}=x$</span>，因为 <span class="math-source">$y_{p1}''=0$</span>，代入后只剩 <span class="math-source">$x$</span>。</p>
+<p>对 <span class="math-source">$\cos x$</span>，直接试 <span class="math-source">$A\cos x+B\sin x$</span> 会使左边为零。乘一个 <span class="math-source">$x$</span> 后，乘积求导会多出一项。对任意齐次解 <span class="math-source">$v$</span>，</p>
+<div class="math-source">$$
+(xv)''+xv=2v'+x(v''+v)=2v'.
+$$</div>
+
+<p>为了得到 <span class="math-source">$\cos x$</span>，只要让 <span class="math-source">$2v'=\cos x$</span>，故选 <span class="math-source">$v=\dfrac12\sin x$</span>。于是</p>
+<div class="math-source">$$
+\boxed{y=C_1\cos x+C_2\sin x+x+\dfrac x2\sin x}.
+$$</div>
+
+<p><strong>例　求 <span class="math-source">$x''-3x'+2x=t\cos t$</span>。</strong></p>
+<p>齐次方程的特征根为 <span class="math-source">$1,2$</span>，没有正弦、余弦解。右端有一次多项式 <span class="math-source">$t$</span>，但这次无须额外乘 <span class="math-source">$t$</span>。若只试 <span class="math-source">$(At+B)\cos t$</span>，一次求导会产生 <span class="math-source">$-(At+B)\sin t$</span>。再代入整个左端，正弦项的系数为 <span class="math-source">$3(At+B)-2A$</span>。要让它恒为零，只能取 <span class="math-source">$A=B=0$</span>，这样余弦项也没有了。因此设</p>
+<div class="math-source">$$
+x_p=(At+B)\cos t+(Ct+D)\sin t.
+$$</div>
+
+<p>用乘积法则得</p>
+<div class="math-source">$$
+\begin{aligned}
+x_p'&amp;=(Ct+D+A)\cos t+(C-At-B)\sin t,\\
+x_p''&amp;=(2C-At-B)\cos t+(-2A-Ct-D)\sin t.
+\end{aligned}
+$$</div>
+
+<p>代回，比较 <span class="math-source">$t\cos t,t\sin t,\cos t,\sin t$</span> 的系数，依次得到</p>
+<div class="math-source">$$
+A-3C=1,\qquad 3A+C=0,\qquad
+B-3D=3A-2C,\qquad 3B+D=2A+3C.
+$$</div>
+
+<p>前两式给出 <span class="math-source">$A=\dfrac1{10},\ C=-\dfrac3{10}$</span>。后两式变为 <span class="math-source">$B-3D=\dfrac9{10},\ 3B+D=-\dfrac7{10}$</span>，解得 <span class="math-source">$B=-\dfrac3{25},\ D=-\dfrac{17}{50}$</span>。故</p>
+<div class="math-source">$$
+\boxed{x=C_1\mathrm{e}^t+C_2\mathrm{e}^{2t}+
+\left(\dfrac t{10}-\dfrac3{25}\right)\cos t-
+\left(\dfrac{3t}{10}+\dfrac{17}{50}\right)\sin t}.
+$$</div>
+
+<p><strong>一般设法</strong>　若右端是 <span class="math-source">$\mathrm{e}^{\alpha x}Q_m(x)\cos\beta x$</span> 或相应的正弦式，通常设</p>
+<div class="math-source">$$
+y_p=x^k\mathrm{e}^{\alpha x}\big[R_m(x)\cos\beta x+S_m(x)\sin\beta x\big].
+$$</div>
+
+<p>求导会使正余弦互换，所以两组多项式的系数分别待定。由 Euler 公式 <span class="math-source">$\mathrm{e}^{(\alpha+\mathrm{i}\beta)x}=\mathrm{e}^{\alpha x}(\cos\beta x+\mathrm{i}\sin\beta x)$</span>，应检查 <span class="math-source">$\alpha+\mathrm{i}\beta$</span> 是几重特征根。</p>
+<table>
+<thead>
+<tr>
+<th>右端</th>
+<th>对 <span class="math-source">$y''+y$</span> 应检查的数</th>
+<th>特解形式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-source">$\cos x$</span></td>
+<td><span class="math-source">$\mathrm{i}$</span>，单根</td>
+<td><span class="math-source">$x(A\cos x+B\sin x)$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$x\cos x$</span></td>
+<td><span class="math-source">$\mathrm{i}$</span>，单根</td>
+<td><span class="math-source">$x[(Ax+B)\cos x+(Cx+D)\sin x]$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$x\mathrm{e}^x\cos x$</span></td>
+<td><span class="math-source">$1+\mathrm{i}$</span>，非根</td>
+<td><span class="math-source">$\mathrm{e}^x[(Ax+B)\cos x+(Cx+D)\sin x]$</span></td>
+</tr>
+</tbody></table>
+<h3 id="同一道题的实数法和复数法"><a href="#同一道题的实数法和复数法" class="headerlink" title="同一道题的实数法和复数法"></a>同一道题的实数法和复数法</h3><p><strong>例</strong>　<span class="math-source">$x''+x=t\mathrm{e}^t\cos t$</span>。以下改用 <span class="math-source">$t$</span> 作自变量。齐次解为 <span class="math-source">$x_h=C_1\cos t+C_2\sin t$</span>。</p>
+<p><strong>实数法</strong>　先把 <span class="math-source">$\mathrm{e}^t$</span> 提出来，令 <span class="math-source">$x_p=\mathrm{e}^tu$</span>。因为 <span class="math-source">$x_p'=\mathrm{e}^t(u'+u)$</span>，<span class="math-source">$x_p''=\mathrm{e}^t(u''+2u'+u)$</span>，约去 <span class="math-source">$\mathrm{e}^t$</span> 后得到</p>
+<div class="math-source">$$
+u''+2u'+2u=t\cos t.
+$$</div>
+
+<p>右端有一次多项式，且齐次解里没有带 <span class="math-source">$\mathrm{e}^t$</span> 的正余弦项，所以设</p>
+<div class="math-source">$$
+u=(At+B)\cos t+(Ct+D)\sin t.
+$$</div>
+
+<p>先对两个乘积分开求导，再合并同类项，</p>
+<div class="math-source">$$
+\begin{aligned}
+u'&amp;=(A+Ct+D)\cos t+(C-At-B)\sin t,\\
+u''&amp;=(2C-At-B)\cos t+(-2A-Ct-D)\sin t.
+\end{aligned}
+$$</div>
+
+<p>代回，余弦前的系数应等于 <span class="math-source">$t$</span>，正弦前的系数应等于零，</p>
+<div class="math-source">$$
+\begin{aligned}
+(A+2C)t+B+2D+2A+2C&amp;=t,\\
+(C-2A)t+D-2B+2C-2A&amp;=0.
+\end{aligned}
+$$</div>
+
+<p>先看一次项，<span class="math-source">$A+2C=1,\ C=2A$</span>，所以 <span class="math-source">$A=\dfrac15,\ C=\dfrac25$</span>。再看常数项，</p>
+<div class="math-source">$$
+B+2D=-\dfrac65,\qquad D-2B=-\dfrac25.
+$$</div>
+
+<p>由第二式得 <span class="math-source">$D=2B-\dfrac25$</span>，代入第一式得 <span class="math-source">$5B=-\dfrac25$</span>，即 <span class="math-source">$B=-\dfrac2{25},\ D=-\dfrac{14}{25}$</span>。乘回 <span class="math-source">$\mathrm{e}^t$</span> 得</p>
+<div class="math-source">$$
+x_p=\dfrac{\mathrm{e}^t}{25}\big[(5t-2)\cos t+(10t-14)\sin t\big].
+$$</div>
+
+<p><strong>复数法（Complex Method）</strong>　右端是 <span class="math-source">$t\mathrm{e}^{(1+\mathrm{i})t}$</span> 的实部。若 <span class="math-source">$Z=x_p+\mathrm{i}v$</span>，则 <span class="math-source">$Z''+Z=(x_p''+x_p)+\mathrm{i}(v''+v)$</span>。因而可以先求 <span class="math-source">$Z''+Z=t\mathrm{e}^{(1+\mathrm{i})t}$</span> 的特解，再取实部。</p>
+<p>令 <span class="math-source">$\mu=1+\mathrm{i}$</span>。因为 <span class="math-source">$\mu^2+1=1+2\mathrm{i}\ne0$</span>，设 <span class="math-source">$Z=(at+b)\mathrm{e}^{\mu t}$</span>。这里 <span class="math-source">$a,b$</span> 可取复数。用前面的指数代换公式，<span class="math-source">$z=at+b,\ z'=a,\ z''=0$</span>，故</p>
+<div class="math-source">$$
+(1+2\mathrm{i})(at+b)+2(1+\mathrm{i})a=t.
+$$</div>
+
+<p>比较一次项和常数项，</p>
+<div class="math-source">$$
+a=\dfrac1{1+2\mathrm{i}}=\dfrac{1-2\mathrm{i}}5,\qquad
+b=-\dfrac{2(1+\mathrm{i})}{(1+2\mathrm{i})^2}=\dfrac{-2+14\mathrm{i}}{25}.
+$$</div>
+
+<p>于是</p>
+<div class="math-source">$$
+Z=\dfrac{\mathrm{e}^t}{25}\big[(5t-2)+\mathrm{i}(14-10t)\big](\cos t+\mathrm{i}\sin t).
+$$</div>
+
+<p>两个虚部相乘时 <span class="math-source">$\mathrm{i}^2=-1$</span>，所以实部中的正弦系数为 <span class="math-source">$-(14-10t)=10t-14$</span>，与实数法一致。最后加上齐次解，</p>
+<div class="math-source">$$
+\boxed{x=C_1\cos t+C_2\sin t+
+\dfrac{\mathrm{e}^t}{25}\big[(5t-2)\cos t+(10t-14)\sin t\big]}.
+$$</div>
+
+<h3 id="特解形式速查"><a href="#特解形式速查" class="headerlink" title="特解形式速查"></a>特解形式速查</h3><p>先看左端的特征多项式 <span class="math-source">$P$</span>，再按右端查表。<span class="math-source">$k$</span> 表示第二列中的数在 <span class="math-source">$P$</span> 中的重数，非根取零。<span class="math-source">$R_m,S_m$</span> 是系数分别待定的完整多项式。</p>
+<table>
+<thead>
+<tr>
+<th>右端</th>
+<th>检查哪个数</th>
+<th>特解先设成</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>非零常数</td>
+<td><span class="math-source">$0$</span></td>
+<td><span class="math-source">$Ax^k$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$Q_m(x)$</span></td>
+<td><span class="math-source">$0$</span></td>
+<td><span class="math-source">$x^kR_m(x)$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{e}^{\mu x}$</span></td>
+<td><span class="math-source">$\mu$</span></td>
+<td><span class="math-source">$Ax^k\mathrm{e}^{\mu x}$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$Q_m(x)\mathrm{e}^{\mu x}$</span></td>
+<td><span class="math-source">$\mu$</span></td>
+<td><span class="math-source">$x^kR_m(x)\mathrm{e}^{\mu x}$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$\sin\beta x$</span> 或 <span class="math-source">$\cos\beta x$</span></td>
+<td><span class="math-source">$\mathrm{i}\beta$</span></td>
+<td><span class="math-source">$x^k(A\cos\beta x+B\sin\beta x)$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$Q_m(x)\mathrm{e}^{\alpha x}\cos\beta x$</span> 或相应正弦式</td>
+<td><span class="math-source">$\alpha+\mathrm{i}\beta$</span></td>
+<td><span class="math-source">$x^k\mathrm{e}^{\alpha x}(R_m\cos\beta x+S_m\sin\beta x)$</span></td>
+</tr>
+</tbody></table>
+<p>正余弦同时出现且指数因子、频率相同时，取两边多项式次数的较大者作为 <span class="math-source">$m$</span>。不同指数或频率的项可分开求特解。右端如 <span class="math-source">$\tan x$</span>、<span class="math-source">$\ln x$</span> 一般不能直接套表，可考虑下一节的常数变易法。</p>
+<h2 id="变系数线性方程与常数变易法"><a href="#变系数线性方程与常数变易法" class="headerlink" title="变系数线性方程与常数变易法"></a>变系数线性方程与常数变易法</h2><h3 id="Euler-方程"><a href="#Euler-方程" class="headerlink" title="Euler 方程"></a>Euler 方程</h3><p><strong>例</strong>　<span class="math-source">$t^2x''+5tx'+13x=0$</span>。</p>
+<p>每一阶导数前都乘了相应次数的 <span class="math-source">$t$</span>。在不跨过零的区间令 <span class="math-source">$s=\ln|t|,\ x(t)=u(s)$</span>。由 <span class="math-source">$\dfrac{\mathrm{d}s}{\mathrm{d}t}=1/t$</span>，</p>
+<div class="math-source">$$
+x'=\dfrac{u'}t,\qquad x''=\dfrac{u''-u'}{t^2}.
+$$</div>
+
+<p>这里 <span class="math-source">$u$</span> 的导数都对 <span class="math-source">$s$</span> 求。代入得 <span class="math-source">$u''+4u'+13u=0$</span>，特征根为 <span class="math-source">$-2\pm3\mathrm{i}$</span>。将 <span class="math-source">$s$</span> 换回得</p>
+<div class="math-source">$$
+x=|t|^{-2}\big[C_1\cos(3\ln|t|)+C_2\sin(3\ln|t|)\big].
+$$</div>
+
+<p><strong>三阶时怎样换元</strong>　继续对 <span class="math-source">$x''=t^{-2}(u''-u')$</span> 求导。括号内对 <span class="math-source">$t$</span> 求导时还要乘 <span class="math-source">$\mathrm{d}s/\mathrm{d}t=1/t$</span>，故</p>
+<div class="math-source">$$
+t^3x'''=-2(u''-u')+(u'''-u'')=u'''-3u''+2u'.
+$$</div>
+
+<p>例如 <span class="math-source">$t^3x'''+t^2x''+tx'=0$</span> 化为 <span class="math-source">$u'''-2u''+2u'=0$</span>。特征方程为 <span class="math-source">$\lambda[(\lambda-1)^2+1]=0$</span>，所以</p>
+<div class="math-source">$$
+x=C_1+|t|\big[C_2\cos(\ln|t|)+C_3\sin(\ln|t|)\big].
+$$</div>
+
+<p>正半轴和负半轴分别求解，两侧的常数可以不同。</p>
+<h3 id="已知一个解，再找第二个解"><a href="#已知一个解，再找第二个解" class="headerlink" title="已知一个解，再找第二个解"></a>已知一个解，再找第二个解</h3><p><strong>例</strong>　<span class="math-source">$x''+\dfrac2t x'+x=0$</span>，已知 <span class="math-source">$x_1=\dfrac{\sin t}t$</span>。</p>
+<p>由分母 <span class="math-source">$t$</span> 想到令 <span class="math-source">$u=tx$</span>。直接求导得 <span class="math-source">$u''=tx''+2x'$</span>，原方程乘以 <span class="math-source">$t$</span> 后正好是 <span class="math-source">$u''+u=0$</span>。所以</p>
+<div class="math-source">$$
+x=\dfrac{C_1\cos t+C_2\sin t}{t},\qquad t\ne0.
+$$</div>
+
+<p>取 <span class="math-source">$C_1=0,C_2=1$</span> 即验证已知解。若看不出这种组合，可用下面的通用做法。对 <span class="math-source">$y''+py'+qy=0$</span>，在已知解 <span class="math-source">$y_1\ne0$</span> 的区间令 <span class="math-source">$y=uy_1$</span>。展开后含 <span class="math-source">$u$</span> 的项因原方程消失，剩下</p>
+<div class="math-source">$$
+y_1u''+(2y_1'+py_1)u'=0.
+$$</div>
+
+<p>令 <span class="math-source">$v=u'$</span>，就降为一阶线性方程。积分得 <span class="math-source">$v=C_1\mathrm{e}^{-\int p\,\mathrm{d}x}/y_1^2$</span>，再积一次得到</p>
+<div class="math-source">$$
+y=y_1\left(C_2+C_1\int\dfrac{\mathrm{e}^{-\int p\,\mathrm{d}x}}{y_1^2}\,\mathrm{d}x\right).
+$$</div>
+
+<h3 id="常数变易法求一般右端的特解"><a href="#常数变易法求一般右端的特解" class="headerlink" title="常数变易法求一般右端的特解"></a>常数变易法求一般右端的特解</h3><p>当右端是 <span class="math-source">$\tan x$</span> 一类反复求导后越来越复杂的函数，前面的有限项试探式往往不方便。若已知 <span class="math-source">$y''+py'+qy=f(x)$</span> 对应齐次方程的两个独立解 <span class="math-source">$y_1,y_2$</span>，令 <span class="math-source">$y_p=u_1y_1+u_2y_2$</span>。这里用两个未知函数表示一个特解，单凭 <span class="math-source">$y_p=u_1y_1+u_2y_2$</span> 还不能确定它们。我们可以同时要求</p>
+<div class="math-source">$$
+y_p'=u_1y_1'+u_2y_2'.
+$$</div>
+
+<p>这样选会漏解吗？对任意给定的 <span class="math-source">$y_p,y_p'$</span>，这两个等式都是关于 <span class="math-source">$u_1,u_2$</span> 的线性方程，系数行列式正是 <span class="math-source">$W\ne0$</span>，所以总能唯一解出这两个函数。另一方面，直接对原来的 <span class="math-source">$y_p$</span> 求导得</p>
+<div class="math-source">$$
+y_p'=u_1y_1'+u_2y_2'+u_1'y_1+u_2'y_2.
+$$</div>
+
+<p>对照两式，就得到辅助条件 <span class="math-source">$u_1'y_1+u_2'y_2=0$</span>，于是 <span class="math-source">$y_p'=u_1y_1'+u_2y_2'$</span>。再求导代回，利用齐次方程消掉含 <span class="math-source">$u_1,u_2$</span> 的项，得到</p>
+<div class="math-source">$$
+\begin{cases}
+y_1u_1'+y_2u_2'=0,\\
+y_1'u_1'+y_2'u_2'=f(x).
+\end{cases}
+$$</div>
+
+<p>其行列式 <span class="math-source">$W\ne0$</span>，所以这两个条件能同时满足。解出 <span class="math-source">$u_1'=-y_2f/W,\ u_2'=y_1f/W$</span>，各积一次即可。</p>
+<p><strong>例　求 <span class="math-source">$y''+y=\tan x$</span>，取 <span class="math-source">$-\pi/2&lt;x&lt;\pi/2$</span>。</strong> 取 <span class="math-source">$y_1=\cos x,\ y_2=\sin x$</span>，则 <span class="math-source">$W=1$</span>，</p>
+<div class="math-source">$$
+u_1'=-\sin x\tan x=\cos x-\sec x,\qquad u_2'=\sin x.
+$$</div>
+
+<p>取 <span class="math-source">$u_1=\sin x-\ln|\sec x+\tan x|,\ u_2=-\cos x$</span>。代入后两个 <span class="math-source">$\sin x\cos x$</span> 抵消，故</p>
+<div class="math-source">$$
+\boxed{y=C_1\cos x+C_2\sin x-\cos x\ln|\sec x+\tan x|}.
+$$</div>
+
+<h2 id="线性微分方程组（选学）"><a href="#线性微分方程组（选学）" class="headerlink" title="线性微分方程组（选学）"></a>线性微分方程组（选学）</h2><h3 id="消元法"><a href="#消元法" class="headerlink" title="消元法"></a>消元法</h3><p><strong>例</strong>　<span class="math-source">$x_1'=-x_1-x_2,\quad x_2'=2x_1-3x_2$</span>。</p>
+<p>由第一式得 <span class="math-source">$x_2=-x_1'-x_1$</span>，再求导并代入第二式，</p>
+<div class="math-source">$$
+-x_1''-x_1'=2x_1+3(x_1'+x_1).
+$$</div>
+
+<p>即 <span class="math-source">$x_1''+4x_1'+5x_1=0$</span>。设 <span class="math-source">$U=C_1\cos t+C_2\sin t$</span>，则 <span class="math-source">$x_1=\mathrm{e}^{-2t}U$</span>。代回第一式得 <span class="math-source">$x_2=\mathrm{e}^{-2t}(U-U')$</span>，即</p>
+<div class="math-source">$$
+\begin{aligned}
+x_1&amp;=\mathrm{e}^{-2t}(C_1\cos t+C_2\sin t),\\
+x_2&amp;=\mathrm{e}^{-2t}[(C_1-C_2)\cos t+(C_1+C_2)\sin t].
+\end{aligned}
+$$</div>
+
+<p>两个分量共用同一对任意常数。还原第二个分量时不能再引入两个常数。</p>
+<h3 id="特征值、特征向量与基解矩阵"><a href="#特征值、特征向量与基解矩阵" class="headerlink" title="特征值、特征向量与基解矩阵"></a>特征值、特征向量与基解矩阵</h3><p>先把两个未知函数排成列向量 <span class="math-source">$\mathbf x=(x_1,x_2)^{\mathsf T}$</span>。矩阵乘法的每一行对应一条方程。例如</p>
+<div class="math-source">$$
+\begin{pmatrix}-1&amp;-1\\2&amp;-3\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\end{pmatrix}
+=\begin{pmatrix}-x_1-x_2\\2x_1-3x_2\end{pmatrix}.
+$$</div>
+
+<p>若非零向量 <span class="math-source">$\mathbf v$</span> 满足 <span class="math-source">$A\mathbf v=\lambda\mathbf v$</span>，就称 <span class="math-source">$\lambda$</span> 为特征值，<span class="math-source">$\mathbf v$</span> 为相应的特征向量。<span class="math-source">$I$</span> 表示单位矩阵。对二阶矩阵，<span class="math-source">$\det\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=ad-bc$</span>。</p>
+<p>写成 <span class="math-source">$\mathbf x'=A\mathbf x$</span> 后，试 <span class="math-source">$\mathbf x=\mathrm{e}^{\lambda t}\mathbf v$</span>，约去指数得到 <span class="math-source">$A\mathbf v=\lambda\mathbf v$</span>。为使 <span class="math-source">$\mathbf v\ne0$</span>，要求 <span class="math-source">$\det(\lambda I-A)=0$</span>。</p>
+<p>上例的矩阵为 <span class="math-source">$A=\begin{pmatrix}-1&amp;-1\\2&amp;-3\end{pmatrix}$</span>。特征方程为 <span class="math-source">$(\lambda+1)(\lambda+3)+2=0$</span>。取 <span class="math-source">$\lambda=-2+\mathrm{i}$</span>，由第一行得 <span class="math-source">$v_2=(1-\mathrm{i})v_1$</span>，可取 <span class="math-source">$\mathbf v=(1,1-\mathrm{i})^{\mathsf T}$</span>。将 <span class="math-source">$\mathrm{e}^{(-2+\mathrm{i})t}\mathbf v$</span> 的实部和虚部并排写成两列，得到<strong>基解矩阵（fundamental matrix）</strong></p>
+<div class="math-source">$$
+X(t)=\mathrm{e}^{-2t}\begin{pmatrix}
+\cos t&amp;\sin t\\
+\cos t+\sin t&amp;\sin t-\cos t
+\end{pmatrix}.
+$$</div>
+
+<span class="math-source">$\det X=-\mathrm{e}^{-4t}\ne0$</span>，故两列独立。将 <span class="math-source">$X(t)$</span> 乘以常向量 <span class="math-source">$(C_1,C_2)^{\mathsf T}$</span>，恰好得到上面的消元法结果。
+
+<h3 id="非齐次方程组"><a href="#非齐次方程组" class="headerlink" title="非齐次方程组"></a>非齐次方程组</h3><p><strong>例　求 <span class="math-source">$x'=2x-3y,\ y'=x-2y+2\sin t$</span>。</strong></p>
+<p>由 <span class="math-source">$y=(2x-x')/3$</span> 得 <span class="math-source">$y'=(2x'-x'')/3$</span>，代入第二式化为 <span class="math-source">$x''-x=-6\sin t$</span>。特征根为 <span class="math-source">$\pm1$</span>，试 <span class="math-source">$x_p=A\sin t$</span> 得 <span class="math-source">$-2A=-6$</span>。因此</p>
+<div class="math-source">$$
+\begin{aligned}
+x&amp;=C_1\mathrm{e}^t+C_2\mathrm{e}^{-t}+3\sin t,\\
+y&amp;=\dfrac13C_1\mathrm{e}^t+C_2\mathrm{e}^{-t}+2\sin t-\cos t.
+\end{aligned}
+$$</div>
+
+<p>若已知基解矩阵 <span class="math-source">$X$</span>，也可对 <span class="math-source">$\mathbf x'=A\mathbf x+\mathbf f$</span> 令 <span class="math-source">$\mathbf x=X\mathbf u$</span>。因 <span class="math-source">$X'=AX$</span>，代入只剩 <span class="math-source">$X\mathbf u'=\mathbf f$</span>。故 <span class="math-source">$\mathbf x=X(\mathbf C+\int X^{-1}\mathbf f\,\mathrm{d}t)$</span>，向量积分按分量计算。</p>
+<h2 id="微分方程应用题，怎样建立方程"><a href="#微分方程应用题，怎样建立方程" class="headerlink" title="微分方程应用题，怎样建立方程"></a>微分方程应用题，怎样建立方程</h2><p>先定未知量和单位，再把每句话写成“谁对谁的变化率”。人口增长看单位时间新增与减少的人数，运动看速度的变化率，几何问题常从斜率或面积的变化率入手。</p>
+<h3 id="人口增长与传播"><a href="#人口增长与传播" class="headerlink" title="人口增长与传播"></a>人口增长与传播</h3><p><strong>例　一艘船上有 800 人，最初 1 人感染，12 小时后已有 3 人感染。若传播速率与感染人数和未感染人数之积成正比，估计 60 至 72 小时内的感染人数。</strong></p>
+<p>记 <span class="math-source">$N(t)$</span> 为感染人数，假定这段时间内无人退出感染人群。每名感染者可与 <span class="math-source">$800-N$</span> 名未感染者配对，共有 <span class="math-source">$N(800-N)$</span> 种配对。由题意得 <span class="math-source">$N'=kN(800-N)$</span>。这是第二节的 Logistic 模型，<span class="math-source">$K=800,\ r=800k$</span>。由 <span class="math-source">$N(0)=1$</span> 得</p>
+<div class="math-source">$$
+N(t)=\dfrac{800}{1+799\mathrm{e}^{-rt}},\qquad
+\mathrm{e}^{-12r}=\dfrac{797}{3\cdot799}.
+$$</div>
+
+<p>令 <span class="math-source">$q=797/(3\cdot799)$</span>，则 <span class="math-source">$N(60)=800/(1+799q^5)$</span>，<span class="math-source">$N(72)=800/(1+799q^6)$</span>。模型给出的感染人数约从 188 人增至 385 人。</p>
+<h3 id="Newton-冷却定律"><a href="#Newton-冷却定律" class="headerlink" title="Newton 冷却定律"></a>Newton 冷却定律</h3><p><strong>例　室温为 <span class="math-source">$21.1^\circ\mathrm C$</span>，物体温度初测为 <span class="math-source">$32.6^\circ\mathrm C$</span>，一小时后为 <span class="math-source">$31.4^\circ\mathrm C$</span>，求此后的温度变化。</strong></p>
+<p>取时间单位为小时。物体比环境热时温度下降，故温差为正时导数应为负。按 Newton 冷却定律，<span class="math-source">$T'=-k(T-21.1)$</span>，其中 <span class="math-source">$k&gt;0$</span>。以初测为 <span class="math-source">$t=0$</span>，令 <span class="math-source">$u=T-21.1$</span>，则 <span class="math-source">$u'=-ku$</span>，所以 <span class="math-source">$u=11.5\mathrm{e}^{-kt}$</span>。由 <span class="math-source">$u(1)=10.3$</span> 得</p>
+<div class="math-source">$$
+T(t)=21.1+11.5\left(\dfrac{10.3}{11.5}\right)^t.
+$$</div>
+
+<p>指数衰减的是温差。令 <span class="math-source">$t\to+\infty$</span>，温度趋于室温。</p>
+<h3 id="运动与阻力"><a href="#运动与阻力" class="headerlink" title="运动与阻力"></a>运动与阻力</h3><p><strong>例　质量为 <span class="math-source">$m$</span> 的物体以速度 <span class="math-source">$v_0$</span> 竖直向下运动，阻力与速度成正比，求速度。</strong></p>
+<p>取向下为正，重力为 <span class="math-source">$mg$</span>，阻力为 <span class="math-source">$-kv$</span>，<span class="math-source">$k&gt;0$</span>。由 <span class="math-source">$mv'=mg-kv$</span> 得 <span class="math-source">$v'+(k/m)v=g$</span>。常数特解为 <span class="math-source">$mg/k$</span>，齐次解为 <span class="math-source">$C\mathrm{e}^{-kt/m}$</span>。由初值得</p>
+<div class="math-source">$$
+v(t)=\dfrac{mg}{k}+\left(v_0-\dfrac{mg}{k}\right)\mathrm{e}^{-kt/m}.
+$$</div>
+
+<p>极限速度为 <span class="math-source">$mg/k$</span>，此时重力与阻力平衡。若要求位移，再对速度积分。</p>
+<h3 id="混合溶液"><a href="#混合溶液" class="headerlink" title="混合溶液"></a>混合溶液</h3><p><strong>例</strong>　初始有 10 L 盐水，含盐 1 kg。清水每分钟流入 3 L，混合均匀的盐水每分钟流出 2 L。</p>
+<p>先用“每分钟流入的盐量减去每分钟流出的盐量”计算变化率。浓度乘体积流量的单位为 kg&#x2F;min，正好与盐量的导数一致。设 <span class="math-source">$t$</span> 以分钟计，盐量为 <span class="math-source">$M(t)$</span> kg。体积是 <span class="math-source">$10+t$</span> L，流出液的浓度为 <span class="math-source">$M/(10+t)$</span>。清水带入的盐为零，故</p>
+<div class="math-source">$$
+M'=0-2\dfrac{M}{10+t},\qquad M(0)=1.
+$$</div>
+
+<p>分离变量得 <span class="math-source">$\ln M=-2\ln(10+t)+C$</span>。由初值得 <span class="math-source">$M=100/(10+t)^2$</span>，一小时后为 <span class="math-source">$M(60)=\dfrac1{49}$</span> kg。</p>
+<h3 id="液体流出"><a href="#液体流出" class="headerlink" title="液体流出"></a>液体流出</h3><p><strong>例</strong>　圆柱形水桶高 2 m，底面直径 1 m，小孔直径 1 cm。水深为 <span class="math-source">$h$</span> 时流速 <span class="math-source">$v=k\sqrt{2gh}$</span>。</p>
+<p>假设初始水深为 2 m，求流空所需时间。设桶截面积为 <span class="math-source">$S$</span>，小孔面积为 <span class="math-source">$s$</span>。每秒流出的体积为 <span class="math-source">$sv$</span>，而桶内体积为 <span class="math-source">$Sh$</span>，所以 <span class="math-source">$S h'=-sk\sqrt{2gh}$</span>。水深从 2 降到 0，时间从 0 增至 <span class="math-source">$T$</span>，</p>
+<div class="math-source">$$
+\int_0^T\mathrm{d}t=-\dfrac{S}{sk\sqrt{2g}}\int_2^0h^{-1/2}\,\mathrm{d}h.
+$$</div>
+
+<p>两边的积分变量分别为 <span class="math-source">$t,h$</span>。因 <span class="math-source">$S/s=(1/0.01)^2=10^4$</span>，所以 <span class="math-source">$T=\dfrac{2\times10^4}{k\sqrt g}$</span> 秒（各量取国际单位制数值）。</p>
+<h3 id="从几何条件建立方程"><a href="#从几何条件建立方程" class="headerlink" title="从几何条件建立方程"></a>从几何条件建立方程</h3><p><strong>例　曲线经过 <span class="math-source">$(0,1)$</span> 和 <span class="math-source">$(1,0)$</span>。从起点 <span class="math-source">$(0,1)$</span> 到曲线上点 <span class="math-source">$(x,y)$</span> 的弧位于弦的上方，弧与弦围成的面积为 <span class="math-source">$x^3$</span>，求曲线。</strong></p>
+<p>设曲线为 <span class="math-source">$y=f(x)$</span>。曲线下方面积减去弦下方的梯形面积，得到</p>
+<div class="math-source">$$
+\int_0^x f(t)\,\mathrm{d}t-\dfrac x2[1+f(x)]=x^3.
+$$</div>
+
+<p>两边求导并整理得 <span class="math-source">$xf'-f=-1-6x^2$</span>。注意左边与商的导数配对。对 <span class="math-source">$x&gt;0$</span>，</p>
+<div class="math-source">$$
+\left(\dfrac{f(x)}x\right)'=-\dfrac1{x^2}-6,
+\quad f(x)=1-6x^2+Cx.
+$$</div>
+
+<p>由 <span class="math-source">$f(1)=0$</span> 得 <span class="math-source">$C=5$</span>，故 <span class="math-source">$f(x)=1+5x-6x^2$</span>。代回面积式确得 <span class="math-source">$x^3$</span>，且 <span class="math-source">$f''=-12&lt;0$</span>，符合弧在弦上方的条件。</p>
+<h3 id="含积分的等式"><a href="#含积分的等式" class="headerlink" title="含积分的等式"></a>含积分的等式</h3><p><strong>例</strong>　<span class="math-source">$f(x)=\sin x-\displaystyle\int_0^x(x-t)f(t)\,\mathrm{d}t$</span>。</p>
+<p>先把积分拆成 <span class="math-source">$x\int_0^xf(t)\,\mathrm{d}t-\int_0^xtf(t)\,\mathrm{d}t$</span>。求导时两个 <span class="math-source">$xf(x)$</span> 抵消，故</p>
+<div class="math-source">$$
+f'(x)=\cos x-\int_0^xf(t)\,\mathrm{d}t,\qquad f''(x)=-\sin x-f(x).
+$$</div>
+
+<p>原式和第一次求导分别给出 <span class="math-source">$f(0)=0,\ f'(0)=1$</span>。由第八节的共振计算，<span class="math-source">$f''+f=-\sin x$</span> 可取特解 <span class="math-source">$\dfrac{x}{2}\cos x$</span>。于是 <span class="math-source">$f=C_1\cos x+C_2\sin x+\dfrac x2\cos x$</span>。代初值得 <span class="math-source">$C_1=0,\ C_2+\dfrac12=1$</span>，故</p>
+<div class="math-source">$$
+\boxed{f(x)=\dfrac{\sin x+x\cos x}{2}}.
+$$</div>
+
+<h2 id="怎样检查答案"><a href="#怎样检查答案" class="headerlink" title="怎样检查答案"></a>怎样检查答案</h2><p><strong>例　检查 <span class="math-source">$y=(1+2x)\mathrm{e}^x$</span> 是否满足 <span class="math-source">$y''-2y'+y=0,\ y(0)=1,\ y'(0)=3$</span>。</strong></p>
+<p>求导得 <span class="math-source">$y'=(3+2x)\mathrm{e}^x,\ y''=(5+2x)\mathrm{e}^x$</span>。左端为 <span class="math-source">$\mathrm{e}^x[(5+2x)-2(3+2x)+(1+2x)]=0$</span>，再代 <span class="math-source">$x=0$</span> 恰有 <span class="math-source">$y(0)=1,\ y'(0)=3$</span>。只验证微分方程还不能确定初值也满足。</p>
+<h3 id="容易被忽略的两种错误"><a href="#容易被忽略的两种错误" class="headerlink" title="容易被忽略的两种错误"></a>容易被忽略的两种错误</h3><p><strong>漏掉零解。</strong> 对 <span class="math-source">$y'=xy,\ y(0)=0$</span>，直接除以 <span class="math-source">$y$</span> 会得到 <span class="math-source">$\ln|y|=x^2/2+C$</span>。此时不能代入 <span class="math-source">$\ln 0$</span>。回到原式检验 <span class="math-source">$y\equiv0$</span>，它满足方程和初值，且由线性方程解的唯一性可知这就是所求解。</p>
+<p><strong>初值只代进了齐次部分。</strong> 对 <span class="math-source">$y''+y=\cos x,\ y(0)=y'(0)=0$</span>，可取特解 <span class="math-source">$y_p=x\sin x/2$</span>，它恰好有两个零初值，容易让人误以为特解总能忽略。把右端换成 <span class="math-source">$-\sin x$</span>，特解就可以取 <span class="math-source">$y_p=x\cos x/2$</span>。此时 <span class="math-source">$y_p'(0)=1/2$</span>，必须让齐次部分提供 <span class="math-source">$-1/2$</span> 的初始导数。所以满足零初值的解是</p>
+<div class="math-source">$$
+y=\dfrac{x\cos x-\sin x}{2}.
+$$</div>
+
+<table>
+<thead>
+<tr>
+<th>检查处</th>
+<th>具体做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发生除法或开方</td>
+<td>把被除掉的零值代回原式，按初值选正负分支</td>
+</tr>
+<tr>
+<td>积分或变量代换</td>
+<td>核对定义区间，最后换回原变量</td>
+</tr>
+<tr>
+<td>齐次通解</td>
+<td>在系数连续的正常区间，<span class="math-source">$n$</span> 阶线性方程应有 <span class="math-source">$n$</span> 个独立常数</td>
+</tr>
+<tr>
+<td>非齐次特解</td>
+<td>把 <span class="math-source">$y_p$</span> 单独代回左端，结果应为右端的整个函数</td>
+</tr>
+<tr>
+<td>初值</td>
+<td>把完整解及所需导数代入初始点，逐条核对</td>
+</tr>
+<tr>
+<td>对积分方程求过导</td>
+<td>检查求导时丢失的初值，必要时回代积分原式</td>
+</tr>
+</tbody></table>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/blog/tags/math/" rel="tag"><i class="fa fa-tag"></i> math</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/blog/e575694c84dd/" rel="prev" title="算法-高精度">
+                  <i class="fa fa-angle-left"></i> 算法-高精度
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="beian"><a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">辽ICP备2026018909号 </a>
+      <img src="https://beian.mps.gov.cn/web/assets/logo01.6189a29f.png" alt=""><a href="https://beian.mps.gov.cn/#/query/webSearch?code=21011302000563" rel="noopener" target="_blank">辽公网安备21011302000563号 </a>
+  </div>
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-star"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Stellortus</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="Total Visitors">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="Total Views">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
